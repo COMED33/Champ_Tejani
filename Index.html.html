@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Champ Tejani — Insurance Training</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D51D25;--maroon:#991010;--gold:#F5D34F;--orange:#F68529;--dark:#2D2D2D;--light:#FFF8F0;--white:#FFFFFF;--gray:#F5F5F5;--border:#E8E0D8;--muted:#8B7E74;--body:#4A4440;--green:#16a34a;--light-green:#f0fdf4;--light-red:#FDE8E8;--light-gold:#FFF9E0;--blue:#2563eb;--light-blue:#eff6ff;--purple:#8b5cf6;--light-purple:#f5f3ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--light);color:var(--dark);min-height:100vh;overflow-y:auto}
+button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:all 0.2s}
+button:hover{filter:brightness(0.95)}
+input{font-family:inherit}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp 0.4s ease}
+.app{max-width:700px;margin:0 auto;padding:16px 14px;padding-bottom:40px}
+.btn{padding:10px 24px;border-radius:10px;font-size:14px;font-weight:600;display:inline-block}
+.btn-red{background:var(--red);color:var(--white)}.btn-maroon{background:var(--maroon);color:var(--white)}
+.btn-outline{background:var(--white);border:1.5px solid var(--border);color:var(--dark)}
+.btn-ghost{background:transparent;color:var(--muted);font-size:13px;padding:8px 16px}
+.btn-sm{padding:7px 16px;font-size:12px;border-radius:8px}
+.btn-full{width:100%}
+.voice-btn{background:none;border:none;font-size:16px;padding:2px 4px;color:var(--muted);vertical-align:middle;cursor:pointer}
+.voice-btn:hover{color:var(--red)}
+.pbar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin:8px 0}
+.pfill{height:100%;background:linear-gradient(90deg,var(--red),var(--orange));border-radius:3px;transition:width 0.5s}
+.card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.mag-hero{padding:28px 24px;color:var(--white);border-radius:14px 14px 0 0}
+.mag-hero .badge{display:inline-block;background:rgba(255,255,255,0.2);padding:3px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px}
+.mag-hero h2{font-size:21px;font-weight:800}.mag-hero p{font-size:13px;opacity:0.85;margin-top:4px}
+.mag-sec{padding:18px 22px;border-bottom:1px solid var(--gray)}.mag-sec:last-of-type{border-bottom:none}
+.mag-sec h3{font-size:15px;font-weight:700;color:var(--maroon);margin-bottom:8px}
+.mag-sec p{font-size:14px;color:var(--body);line-height:1.8;margin-bottom:8px}
+.mag-callout{background:var(--light-gold);border-left:4px solid var(--gold);padding:11px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px;color:#92400e}
+.mag-key{background:var(--light-green);padding:12px 14px;border-radius:10px;font-size:13px;color:var(--green);margin-top:12px}
+.mag-warn{background:var(--light-red);border-left:4px solid var(--red);padding:11px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px;color:var(--maroon)}
+.mag-footer{padding:14px 22px;display:flex;justify-content:space-between;align-items:center;background:var(--light)}
+.slide-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:26px 22px;min-height:280px}
+.slide-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;color:var(--red);background:var(--light-red);padding:3px 10px;border-radius:4px;margin-bottom:10px;text-transform:uppercase}
+.slide-body{font-size:14px;color:var(--body);line-height:1.8}.slide-body strong{color:var(--maroon)}
+.slide-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.slide-dots{display:flex;gap:5px;justify-content:center;margin-top:8px}
+.slide-dots span{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all 0.3s}
+.slide-dots span.a{background:var(--red);width:20px;border-radius:4px}
+.acc-item{background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:5px;overflow:hidden}
+.acc-head{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.acc-head:hover{background:var(--light)}
+.acc-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:700;margin-right:8px;flex-shrink:0}
+.chat-bub{max-width:88%;padding:13px 16px;border-radius:14px;margin-bottom:9px;font-size:14px;line-height:1.8;background:var(--white);border:1px solid var(--border);border-bottom-left-radius:4px}
+.chat-nm{font-size:11px;font-weight:700;color:var(--red);margin-bottom:3px}
+.quiz-opt{padding:11px 15px;border-radius:10px;border:2px solid var(--border);margin-bottom:7px;cursor:pointer;font-size:14px;transition:all 0.2s}
+.quiz-opt:hover{border-color:var(--orange);background:var(--light-gold)}
+.quiz-opt.sel{border-color:var(--orange);background:var(--light-gold)}
+.quiz-opt.ok{border-color:var(--green);background:var(--light-green);cursor:default}
+.quiz-opt.bad{border-color:var(--red);background:var(--light-red);cursor:default}
+.quiz-fb{padding:13px 15px;border-radius:10px;margin-top:12px;font-size:14px;line-height:1.6}
+.mod-item{background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:5px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all 0.2s}
+.mod-item:hover{border-color:var(--orange);background:var(--light)}
+.belt-vis{height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:white;letter-spacing:1px;text-transform:uppercase}
+.belt-locked{opacity:0.35}
+.result-hero{text-align:center;padding:28px 20px;color:var(--white);border-radius:14px}
+.result-sec{padding:14px 18px;background:var(--white);border:1px solid var(--border);border-radius:12px;margin-top:10px}
+.result-sec h3{font-size:14px;font-weight:700;margin-bottom:6px}
+/* Journey */
+.journey-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0}
+.journey-scroll::-webkit-scrollbar{display:none}
+.journey-track{display:flex;align-items:center;gap:3px;margin:12px 0;min-width:max-content;padding:4px 8px}
+.journey-node{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;position:relative;z-index:1;flex-shrink:0}
+.journey-line{flex:1;height:3px;border-radius:2px;min-width:20px}
+.journey-labels{display:flex;justify-content:space-between;padding:0 12px;min-width:max-content}
+.journey-labels span{font-size:9px;color:var(--muted);text-align:center;width:44px;flex-shrink:0}
+/* Level card */
+.lvl-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.2s}
+.lvl-card:hover{border-color:var(--orange);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+.lvl-card.locked{opacity:0.5;cursor:default;transform:none;box-shadow:none}
+.lvl-card.locked:hover{border-color:var(--border)}
+.celebration{text-align:center;padding:40px 20px}
+.celebration .belt-big{width:120px;height:44px;border-radius:10px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:white;letter-spacing:2px;text-transform:uppercase;box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+/* Chat */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 40px);max-height:700px;background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.chat-head{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.chat-head-dot{width:32px;height:32px;border-radius:50%;background:var(--maroon);display:flex;align-items:center;justify-content:center;font-size:14px;color:white;font-weight:800}
+.chat-head h3{font-size:14px;font-weight:700;flex:1}
+.chat-head-back{font-size:12px;color:var(--muted);background:none;padding:5px 10px;border-radius:6px;border:1px solid var(--border)}
+.chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cm{max-width:85%;animation:fadeUp 0.25s ease}
+.cm-c{align-self:flex-start}.cm-u{align-self:flex-end}
+.cm-bub{padding:11px 15px;border-radius:14px;font-size:14px;line-height:1.7}
+.cm-c .cm-bub{background:var(--gray);border:1px solid var(--border);border-bottom-left-radius:4px;color:var(--body)}
+.cm-u .cm-bub{background:var(--maroon);color:var(--white);border-bottom-right-radius:4px}
+.cm-bub strong{color:var(--maroon)}.cm-u .cm-bub strong{color:var(--gold)}
+.cm-voice{background:none;font-size:13px;color:var(--muted);padding:2px 4px;margin-left:4px}
+.cm-voice:hover{color:var(--red)}
+.cm-followups{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;padding-left:4px}
+.cm-fu{font-size:11px;padding:5px 10px;border-radius:14px;background:var(--light);border:1px solid var(--border);color:var(--body);text-align:left;line-height:1.4}
+.cm-fu:hover{border-color:var(--orange);background:var(--white)}
+.chat-typing span{width:5px;height:5px;border-radius:50%;background:var(--muted);display:inline-block;margin:0 2px;animation:bounce 1.2s infinite}
+.chat-typing span:nth-child(2){animation-delay:0.15s}
+.chat-typing span:nth-child(3){animation-delay:0.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+.chat-qa{padding:6px 14px;border-top:1px solid var(--border);display:flex;gap:5px;overflow-x:auto;flex-shrink:0}
+.chat-qa::-webkit-scrollbar{display:none}
+.chat-qa button{flex-shrink:0;font-size:10px;font-weight:600;padding:5px 10px;border-radius:14px;border:1px solid var(--border);background:var(--white);color:var(--body);white-space:nowrap}
+.chat-qa button:hover{border-color:var(--red);color:var(--red)}
+.chat-input{padding:8px 14px 10px;border-top:1px solid var(--border);display:flex;gap:6px;align-items:flex-end}
+.chat-input-wrap{flex:1;display:flex;background:var(--gray);border-radius:18px;padding:3px 12px;border:2px solid transparent}
+.chat-input-wrap:focus-within{border-color:var(--red);background:var(--white)}
+.chat-input-wrap textarea{flex:1;border:none;background:none;resize:none;font-size:13px;padding:7px 0;max-height:80px;line-height:1.4;font-family:inherit;color:var(--dark)}
+.chat-input-wrap textarea::placeholder{color:var(--muted)}
+.chat-send{width:34px;height:34px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.chat-send:hover{background:var(--maroon)}
+.chat-send:disabled{background:var(--border);color:var(--muted)}
+.chat-welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:12px}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:380px}
+.chat-chip{font-size:11px;padding:7px 12px;border-radius:8px;background:var(--light);border:1px solid var(--border);color:var(--body);text-align:left;line-height:1.3}
+.chat-chip:hover{border-color:var(--red);transform:translateY(-1px)}
+.chat-mic{width:34px;height:34px;border-radius:50%;background:var(--white);border:1.5px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all 0.2s}
+.chat-mic:hover{border-color:var(--red);color:var(--red)}
+.chat-mic.recording{background:var(--red);border-color:var(--red);color:white;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(213,29,37,0.3)}50%{box-shadow:0 0 0 8px rgba(213,29,37,0)}}
+/* Mode Select */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:0 auto}
+.mode-card{padding:20px 16px;background:var(--white);border:2px solid var(--border);border-radius:14px;text-align:center;cursor:pointer;transition:all 0.2s}
+.mode-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.08)}
+.mode-card.disabled{opacity:0.45;cursor:default;transform:none;box-shadow:none}
+.mode-card.disabled:hover{border-color:var(--border)}
+.mode-icon{font-size:32px;margin-bottom:8px}
+.mode-title{font-size:15px;font-weight:700;color:var(--dark)}
+.mode-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+/* Pre-Prep Brief Cards */
+.brief-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.brief-card h4{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.brief-card .bc-body{font-size:13px;color:var(--body);line-height:1.6}
+/* Floating Chat Button */
+.fab-chat{position:fixed;bottom:20px;right:20px;width:52px;height:52px;border-radius:50%;background:var(--maroon);color:white;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,0.2);z-index:999;transition:all 0.2s}
+.fab-chat:hover{background:var(--red);transform:scale(1.08)}
+/* Recent briefs */
+.brief-list-item{padding:10px 14px;background:var(--white);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:13px;transition:all 0.15s}
+.brief-list-item:hover{border-color:var(--red)}
+.brief-list-item .bli-name{font-weight:600;color:var(--dark)}
+.brief-list-item .bli-date{font-size:11px;color:var(--muted)}
+/* Chat Tables */
+.chat-table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;border-radius:8px;overflow:hidden}
+.chat-table th{background:var(--maroon);color:white;padding:6px 8px;text-align:left;font-weight:600;font-size:11px}
+.chat-table td{padding:5px 8px;border-bottom:1px solid var(--border);font-size:11px;line-height:1.4}
+.chat-table tr:nth-child(even){background:var(--light)}
+.chat-table tr:last-child td{border-bottom:none}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// ═══════════════════════════════════════════════════
+// CHAMP TEJANI — Levels 1-4: Insurance Training
+// All content pre-baked. Belt progression. No API.
+// ═══════════════════════════════════════════════════
+
+// ══ CONFIG — SET YOUR API KEY HERE ══
+// Paste your Anthropic API key below. Once set, no user will ever be asked for a key.
+// For CUG deployment: set this once, publish the file. All users share the same key.
+const API_KEY = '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'; // CUG key — baked in
+
+// ── Storage ──
+function lsGet(k){try{return localStorage.getItem(k)}catch{return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch{}}
+function lsRm(k){try{localStorage.removeItem(k)}catch{}}
+function uKey(k){return 'ct_'+(S.name||'anon').toLowerCase().replace(/\s+/g,'_')+'_'+k}
+
+// ── API Key: CONFIG > localStorage ──
+function getApiKey(){const k=(API_KEY||'').trim()||lsGet('ct_direct_key')||'';return k.trim();}
+function hasApiKey(){const k=getApiKey();return !!(k&&k.length>10&&k.startsWith('sk-'));}
+
+// ── Belts ──
+const BELTS=[
+  {id:'l1',num:1,label:'Green Belt',moniker:'Seedling',level:'Foundations',bg:'linear-gradient(90deg,#4ade80,#22c55e)',color:'#166534',passMark:7,totalQ:8},
+  {id:'l2',num:2,label:'Blue Belt',moniker:'Product Cadet',level:'Our Products',bg:'linear-gradient(90deg,#60a5fa,#3b82f6)',color:'#1e40af',passMark:7,totalQ:8},
+  {id:'l3',num:3,label:'Orange Belt',moniker:'Pitch Pro',level:'Selling Skills',bg:'linear-gradient(90deg,#fb923c,#f97316)',color:'#c2410c',passMark:7,totalQ:8},
+  {id:'l4',num:4,label:'Purple Belt',moniker:'Trust Builder',level:'Compliance',bg:'linear-gradient(90deg,#a78bfa,#8b5cf6)',color:'#6d28d9',passMark:7,totalQ:8},
+];
+
+// ── State ──
+let S={screen:'welcome',name:lsGet('ct_last_name')||'',lvl:1,modScreen:null,slideIdx:0,accOpen:null,quizIdx:0,quizSel:null,quizShow:false,quizAns:[],showCeleb:false};
+let chatMessages=[];let chatLoading=false;
+
+// ── Pre-Prep State ──
+let ppMessages=[];let ppLoading=false;let ppBrief=null;let ppCustomer='';
+
+function ppSaveBrief(name,brief,messages){
+  const key=uKey('pp_briefs');
+  let briefs=[];try{briefs=JSON.parse(lsGet(key)||'[]')}catch{}
+  briefs.unshift({name:name||'Customer',brief,messages,date:new Date().toISOString()});
+  if(briefs.length>5)briefs=briefs.slice(0,5);
+  lsSet(key,JSON.stringify(briefs));
+}
+function ppGetBriefs(){
+  try{return JSON.parse(lsGet(uKey('pp_briefs'))||'[]')}catch{return[]}
+}
+function ppLoadBrief(idx){
+  const briefs=ppGetBriefs();
+  if(briefs[idx]){ppBrief=briefs[idx].brief;ppMessages=briefs[idx].messages||[];ppCustomer=briefs[idx].name;return true;}
+  return false;
+}
+
+function loadProgress(){
+  for(let i=1;i<=4;i++){
+    try{S['l'+i+'_done']=JSON.parse(lsGet(uKey('l'+i+'_done'))||'[]')}catch{S['l'+i+'_done']=[]}
+    try{S['l'+i+'_score']=JSON.parse(lsGet(uKey('l'+i+'_score'))||'null')}catch{S['l'+i+'_score']=null}
+  }
+}
+function save(){
+  lsSet('ct_last_name',S.name);
+  for(let i=1;i<=4;i++){
+    lsSet(uKey('l'+i+'_done'),JSON.stringify(S['l'+i+'_done']||[]));
+    if(S['l'+i+'_score']!=null)lsSet(uKey('l'+i+'_score'),JSON.stringify(S['l'+i+'_score']));
+  }
+}
+function resetAll(){
+  if(!confirm(S.name+', this will clear ALL your progress across all levels. Are you sure?'))return;
+  for(let i=1;i<=4;i++){lsRm(uKey('l'+i+'_done'));lsRm(uKey('l'+i+'_score'));S['l'+i+'_done']=[];S['l'+i+'_score']=null;}
+  save();go('modeselect');
+}
+function markDone(lvl,modId){
+  const k='l'+lvl+'_done';
+  if(!S[k])S[k]=[];
+  if(!S[k].includes(modId)){S[k].push(modId);save();}
+}
+function isLevelPassed(lvl){const sc=S['l'+lvl+'_score'];return sc!=null&&sc>=BELTS[lvl-1].passMark;}
+function isLevelUnlocked(lvl){if(lvl===1)return true;return isLevelPassed(lvl-1);}
+function highestBelt(){for(let i=4;i>=1;i--)if(isLevelPassed(i))return i;return 0;}
+
+function go(scr){S.screen=scr;S.slideIdx=0;S.accOpen=null;S.quizIdx=0;S.quizSel=null;S.quizShow=false;S.quizAns=[];render();window.scrollTo(0,0);}
+function goMod(lvl,mod){S.lvl=lvl;S.modScreen=mod;S.slideIdx=0;S.accOpen=null;go('module');}
+function goQuiz(lvl){S.lvl=lvl;S.quizIdx=0;S.quizAns=[];S.quizSel=null;S.quizShow=false;activeQuiz=getQuiz(lvl);go('quiz');}
+
+// ── Voice ──
+let selVoice=null;const hasTTS=(typeof window!=='undefined'&&'speechSynthesis' in window);
+function ldVoices(){if(!hasTTS)return;try{const v=window.speechSynthesis.getVoices();if(!v.length)return;selVoice=v.find(x=>x.lang==='en-IN')||v.find(x=>x.lang==='en-GB')||v.find(x=>x.lang.startsWith('en'))||v[0]}catch{}}
+if(hasTTS){try{window.speechSynthesis.onvoiceschanged=ldVoices;ldVoices()}catch{}}
+function speak(t){if(!hasTTS)return;try{window.speechSynthesis.cancel();const c=t.replace(/<[^>]*>/g,'').replace(/[✦●★☆⭐📚❓✅⚠️💡💪📈🔑🎓📊🏆🔒▶▼🌿⚔️🎯⚖️🎭👑🛡️🤝📖🎴📋📝💬🟢🔵🟠🟣🔴🥇]/g,'').replace(/\s+/g,' ').trim();if(!c)return;const ch=c.match(/[^.!?]+[.!?]+/g)||[c];let i=0;(function nx(){if(i>=ch.length)return;const u=new SpeechSynthesisUtterance(ch[i].trim());if(selVoice)u.voice=selVoice;u.lang='en-IN';u.rate=0.95;u.onend=()=>{i++;nx()};u.onerror=()=>{i++;nx()};window.speechSynthesis.speak(u)})()}catch{}}
+
+// ── Speech-to-Text (Voice Input) ──
+const hasSTT=(typeof window!=='undefined'&&('SpeechRecognition' in window||'webkitSpeechRecognition' in window));
+let sttRecognition=null;
+let sttIsRecording=false;
+let sttAutoSend=true;
+let sttFinalTranscript='';
+
+function initSTT(){
+  if(!hasSTT)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  sttRecognition=new SR();
+  sttRecognition.lang='en-IN';
+  sttRecognition.interimResults=true;
+  sttRecognition.continuous=true; // don't stop after first sentence
+  sttRecognition.maxAlternatives=1;
+
+  sttRecognition.onresult=function(e){
+    let interim='';sttFinalTranscript='';
+    for(let i=0;i<e.results.length;i++){
+      if(e.results[i].isFinal)sttFinalTranscript+=e.results[i][0].transcript;
+      else interim+=e.results[i][0].transcript;
+    }
+    const ta=document.getElementById('chatTA');
+    if(ta){ta.value=sttFinalTranscript+interim;ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,80)+'px';
+      const sb=document.getElementById('chatSendBtn');if(sb)sb.disabled=!(sttFinalTranscript+interim).trim();}
+  };
+
+  sttRecognition.onend=function(){
+    // If user explicitly stopped, send the message
+    if(!sttIsRecording&&sttFinalTranscript.trim()){
+      const ta=document.getElementById('chatTA');
+      if(ta&&ta.value.trim())setTimeout(()=>chatSendFromInput(),200);
+    }
+    // If still in recording mode but recognition ended (Chrome does this), restart
+    if(sttIsRecording){
+      try{sttRecognition.start();}catch(e){stopSTT();}
+    }
+  };
+
+  sttRecognition.onerror=function(e){
+    console.log('STT error:',e.error);
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+      stopSTT();
+      alert('Microphone access denied. Please allow microphone access in your browser settings.');
+    }
+    // Don't stop on 'no-speech' or 'aborted' — let it keep listening
+    if(e.error==='no-speech')return;
+    if(e.error!=='aborted')stopSTT();
+  };
+}
+
+function toggleSTT(){
+  if(!hasSTT){alert('Voice input needs Chrome browser.');return;}
+  if(!sttRecognition)initSTT();
+  if(sttIsRecording){
+    // User tapped stop — stop and send
+    sttIsRecording=false;
+    try{sttRecognition.stop();}catch(e){}
+    stopSTT();
+  }else{
+    // Stop any TTS first
+    if(hasTTS)try{window.speechSynthesis.cancel()}catch{}
+    sttIsRecording=true;sttFinalTranscript='';
+    const mb=document.getElementById('chatMicBtn');if(mb){mb.classList.add('recording');mb.textContent='⏹';}
+    const ta=document.getElementById('chatTA');if(ta){ta.placeholder='Listening... tap ⏹ when done';ta.value='';}
+    try{sttRecognition.start();}catch(e){console.log('STT start error:',e);stopSTT();}
+  }
+}
+
+function stopSTT(){
+  sttIsRecording=false;
+  const mb=document.getElementById('chatMicBtn');if(mb){mb.classList.remove('recording');mb.textContent='🎙';}
+  const ta=document.getElementById('chatTA');if(ta){ta.placeholder='Ask me anything...';}
+}
+
+// ── DOM Helper ──
+function h(tag,attrs,children){
+  const el=document.createElement(tag);
+  if(attrs)Object.entries(attrs).forEach(([k,v])=>{
+    if(k==='class')el.className=v;
+    else if(k==='style'&&typeof v==='object')Object.assign(el.style,v);
+    else if(k.startsWith('on'))el.addEventListener(k.slice(2).toLowerCase(),v);
+    else el.setAttribute(k,v);
+  });
+  if(children!=null){
+    if(typeof children==='string')el.innerHTML=children;
+    else if(Array.isArray(children))children.forEach(c=>{if(c)el.appendChild(typeof c==='string'?document.createTextNode(c):c)});
+  }
+  return el;
+}
+
+// ═══ CONTENT DATA ═══
+// All modules and quizzes stored as data structures.
+// This keeps rendering logic clean and content maintainable.
+
+const MODULES = {
+// ── LEVEL 1 ──
+'1': [
+  {id:'1.1',title:'What is Insurance?',format:'magazine',icon:'📖'},
+  {id:'1.2',title:'Why Do People Buy Insurance?',format:'slides',icon:'🎯'},
+  {id:'1.3',title:'Types of Life Insurance',format:'accordion',icon:'📋'},
+  {id:'1.4',title:'Key Terms Every Rep Must Know',format:'accordion',icon:'📝'},
+  {id:'1.5',title:'Guaranteed vs Non-Guaranteed',format:'magazine',icon:'⚖️'},
+  {id:'1.6',title:'Your Role as a Representative',format:'chat',icon:'🤝'},
+],
+// ── LEVEL 2 ──
+'2': [
+  {id:'2.1',title:'Term Insurance — Category Overview',format:'slides',icon:'🛡️'},
+  {id:'2.2',title:'ABSLI Super Term Plan',format:'magazine',icon:'📖'},
+  {id:'2.3',title:'Other Term Products',format:'accordion',icon:'📋'},
+  {id:'2.4',title:'Non-Par Savings — Category Overview',format:'slides',icon:'💰'},
+  {id:'2.5',title:'Bajaj GWG & Goal Suraksha',format:'magazine',icon:'📖'},
+  {id:'2.6',title:'Other Non-Par Products',format:'accordion',icon:'📋'},
+],
+// ── LEVEL 3 ──
+'3': [
+  {id:'3.1',title:'Need Discovery — Asking Right Questions',format:'slides',icon:'🔍'},
+  {id:'3.2',title:'Matching Need to Product Category',format:'magazine',icon:'🎯'},
+  {id:'3.3',title:'How to Explain Term Insurance',format:'chat',icon:'💬'},
+  {id:'3.4',title:'How to Explain Non-Par Savings',format:'chat',icon:'💬'},
+  {id:'3.5',title:'Objection Handling — 6 Common Objections',format:'accordion',icon:'🛡️'},
+  {id:'3.6',title:'Closing Without Pressure',format:'magazine',icon:'🤝'},
+],
+// ── LEVEL 4 ──
+'4': [
+  {id:'4.1',title:'The 6 Corporate Agency Guardrails',format:'slides',icon:'📜'},
+  {id:'4.2',title:'Mandatory Disclosures — Term Insurance',format:'magazine',icon:'📋'},
+  {id:'4.3',title:'Mandatory Disclosures — Non-Par Savings',format:'magazine',icon:'📋'},
+  {id:'4.4',title:'Mis-Selling Traps',format:'accordion',icon:'⚠️'},
+  {id:'4.5',title:'What Needs Confirmation from Literature',format:'chat',icon:'📚'},
+],
+};
+
+// Due to file size, content is loaded per-module via render functions.
+// Quiz data is stored as arrays per level.
+
+// Shuffle and pick N items from array
+function shufflePick(arr,n){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);}
+
+const QUESTION_POOLS = {
+'1': [
+  {q:'What is the main purpose of life insurance?',opts:['To help people save tax','To give high returns like mutual funds','To provide financial protection to the family if the person dies','To give a monthly salary after retirement'],c:2,ex:'Life insurance primarily covers the risk of early death. Tax saving and returns are secondary.',t:'1.1'},
+  {q:'A customer pays ₹12,000 every year for her insurance policy. What is this amount called?',opts:['Sum Assured','Maturity Benefit','Surrender Value','Premium'],c:3,ex:'Premium is the regular payment a customer makes to keep the policy active.',t:'1.4'},
+  {q:'Rahul is 32. He has a ₹40L home loan, wife who doesn\'t work, and a 2-year-old child. No insurance. What is his most important need?',opts:['A savings plan with guaranteed returns','A ULIP for market-linked growth','Protection — a term insurance plan with high cover','A retirement income plan'],c:2,ex:'Rahul has a big loan, dependent wife, and young child. Protection is the first priority.',t:'1.2'},
+  {q:'In a pure term plan, what does the customer get if they survive till the end?',opts:['The full sum assured','Total premiums paid with interest','Nothing — no maturity benefit in pure term','Half the sum assured'],c:2,ex:'Pure term is only for protection. If the customer survives, there is no payout.',t:'1.3'},
+  {q:'What does "non-participating" mean in a savings plan?',opts:['Customer cannot choose investments','Customer does not share in company profits — benefits are fixed','Customer cannot surrender','Customer gets no death benefit'],c:1,ex:'Non-participating means benefits are guaranteed and fixed. No profit sharing.',t:'1.5'},
+  {q:'You\'re not sure if a product\'s maturity is guaranteed. What should you do?',opts:['Say "yes, everything is guaranteed" to build confidence','Say "let me check the exact details and confirm"','Say "all insurance products give guaranteed returns"','Change the topic'],c:1,ex:'If not sure, never guess. Check the official document. Wrong guarantee claims are compliance violations.',t:'1.5'},
+  {q:'Sunita wants to save ₹1L/year for daughter\'s college in 12 years. No market risk. Which category?',opts:['Term Insurance','ULIP','Non-Participating Savings Plan','Health Insurance'],c:2,ex:'She wants guaranteed savings, no market risk. Non-par fits. Term has no maturity. ULIPs have market risk.',t:'1.3'},
+  {q:'Which should a rep NEVER do?',opts:['Ask about family and income before recommending','Tell customer about surrender charges','Say "this plan is just like an FD but with insurance"','Suggest the customer think before buying'],c:2,ex:'Comparing insurance to FD is misleading. Insurance has lock-ins and surrender charges that FDs don\'t.',t:'1.6'},
+  {q:'What is "Sum Assured"?',opts:['The premium paid by the customer','The amount the company promises to pay on death','The profit shared by the company','The tax benefit amount'],c:1,ex:'Sum Assured is the main amount the insurance company promises to pay, usually on death of the insured.',t:'1.4'},
+  {q:'What happens when a policy "lapses"?',opts:['Customer gets full maturity benefit','Policy continues with reduced benefits','Policy becomes inactive and no benefits are payable','Premium is automatically reduced'],c:2,ex:'A lapsed policy is inactive. No benefits are payable. The customer must revive it or lose coverage.',t:'1.4'},
+  {q:'A customer has no dependents and no loans. What is their LEAST urgent need?',opts:['Tax planning','Protection — high sum assured term plan','Savings for retirement','Health insurance'],c:1,ex:'With no dependents and no liabilities, the urgency for high protection cover is low. Other needs may be more relevant.',t:'1.2'},
+  {q:'What is the "Free Look Period"?',opts:['The time you get to study the product before selling','First 30 days after getting the policy — can return it','The grace period for paying premium','The waiting period before death benefit activates'],c:1,ex:'Free Look Period = first 30 days. Customer can return the policy if unhappy and get most of the money back.',t:'1.4'},
+],
+'2': [
+  {q:'Which term plan has an Early Exit Value where the customer gets 100% premiums back?',opts:['Axis Max Life Smart Secure Plus','Bajaj Life eTouch II','ABSLI Super Term Plan (Options 1 & 2)','ICICI Pru iProtect Smart'],c:2,ex:'Early Exit Value is unique to ABSLI Super Term, Options 1 & 2 only. Conditions: age 60-75, after 30th year.',t:'2.2'},
+  {q:'In ABSLI Super Term, death benefit is highest of three amounts. Which is one?',opts:['15 times annualised premium','11 times annualised premium','8 times annualised premium','20 times annualised premium'],c:1,ex:'ABSLI Super Term: highest of 11x AP, OR 105% of total premiums paid, OR effective Sum Assured.',t:'2.2'},
+  {q:'Customer wants life cover that increases every year for inflation. Which ABSLI option?',opts:['Option 1 — Level Cover','Option 2 — Increasing Cover','Option 3 — Level Cover with ROP','All options increase automatically'],c:1,ex:'Option 2 increases SA by 5% per year (simple), capped at 200%. Options 1 and 3 are level.',t:'2.2'},
+  {q:'Which term plan uniquely offers maturity benefit in 5 yearly installments with 20% increase?',opts:['ABSLI Super Term','Axis Max Life SSP','Bajaj Life eTouch II','All ROP term plans'],c:2,ex:'Bajaj eTouch II uniquely offers 5 installment maturity with 20% increase. Not available elsewhere.',t:'2.3'},
+  {q:'Customer wants guaranteed income until age 99 for retirement. Which product?',opts:['Bajaj GWG Variant 2','ICICI GIFT Select','AMLI SWAG — Lifelong Wealth','ABSLI Nishchit Aayush'],c:2,ex:'AMLI SWAG Lifelong Wealth provides guaranteed income until age 99. Only product in our range for this.',t:'2.6'},
+  {q:'A colleague says Goal Suraksha has the same features as GWG. Is this correct?',opts:['Yes, they are identical','Yes, always same features','No — separate brochure not in our sources, we cannot confirm','No — Goal Suraksha is a term plan'],c:2,ex:'Goal Suraksha brochure is not in approved sources. We cannot generalize GWG features to it.',t:'2.5'},
+  {q:'Customer wants a lump sum for child\'s education in 12 years. Which Bajaj GWG variant?',opts:['Variant 2 — Assured Income','Variant 3 — Second Income','Variant 1 — Wealth Creation','Any variant works'],c:2,ex:'Variant 1 (Wealth Creation) is designed for guaranteed lump sum. V2 is for income, V3 is supplementary.',t:'2.5'},
+  {q:'Customer asks about ICICI IPS features. You haven\'t seen the brochure. What do you say?',opts:['Describe based on other term plans','Say "similar to ABSLI Super Term"','Say "let me get exact details from the brochure"','Recommend a different product'],c:2,ex:'When detail isn\'t available, check rather than guess. This protects you and the customer.',t:'2.3'},
+  {q:'Which term plan offers a Joint Life option to cover two lives under one policy?',opts:['ABSLI Super Term','Bajaj eTouch II','Axis Max Life Smart Secure Plus','All term plans offer this'],c:2,ex:'Joint Life option is unique to Axis Max Life Smart Secure Plus. Available at additional premium.',t:'2.3'},
+  {q:'In Bajaj eTouch II, if the customer has ₹3 crore SA and is diagnosed with terminal illness, what happens?',opts:['Full ₹3Cr is paid, policy ends','₹2Cr is paid, policy continues with ₹1Cr cover, premiums waived','Nothing — TI is not covered','Customer must surrender the policy first'],c:1,ex:'For SA >₹2Cr: ₹2Cr paid immediately, policy continues with balance SA, future premiums waived.',t:'2.3'},
+  {q:'ICICI GIFT Select has a unique option to accept lower death cover for higher income. What is it called?',opts:['Policy Continuance Benefit','Early Exit Value','Low Cover Income Booster','Premium Break'],c:2,ex:'Low Cover Income Booster is unique to ICICI GIFT Select — trades lower death cover for higher guaranteed income.',t:'2.6'},
+  {q:'Which non-par product offers a Policy Continuance Benefit (PCB) where benefits continue to family after death without further premiums?',opts:['Bajaj GWG','ICICI GIFT Select','AMLI SWAG (Variants 1-4)','ABSLI Nishchit Aayush'],c:2,ex:'PCB is unique to AMLI SWAG, available with Variants 1-4. On death, survival and maturity benefits continue.',t:'2.6'},
+],
+'3': [
+  {q:'Customer says "mujhe best plan batao." What do you do FIRST?',opts:['Show the most popular product','Show the newest product','Ask about their family and financial situation','Give them a brochure to read'],c:2,ex:'Discovery comes first. You cannot recommend without understanding the customer\'s situation.',t:'3.1'},
+  {q:'Rajesh: 38, ₹22L income, wife homemaker, 2 kids, ₹55L loan, no insurance, wants guaranteed plan. First recommendation?',opts:['Bajaj GWG Variant 1','ICICI GIFT Select','Term insurance — protection first','AMLI SWAG Lifelong Wealth'],c:2,ex:'With dependents, big loan, and zero insurance, protection is the first priority. Savings comes second.',t:'3.2'},
+  {q:'Customer says "term mein paisa waste hota hai." Best response?',opts:['"Haan, aap sahi keh rahe ho, savings plan lo"','"Nahi, term sabse best hai"','Empathize, reframe with car insurance analogy, offer ROP','Ignore the objection and continue'],c:2,ex:'Acknowledge the concern, reframe the value of protection, then offer ROP as alternative. Never argue.',t:'3.3'},
+  {q:'Which response about FD comparison VIOLATES compliance?',opts:['"FD and insurance solve different problems"','"FD has no life cover, this plan does"','"Yeh plan FD jaisa hi hai, bas insurance bhi milta hai"','"FD rates change, here the benefit is fixed"'],c:2,ex:'Saying "FD jaisa hai" is misleading — insurance has lock-in, surrender penalties, and premium commitments that FDs don\'t.',t:'3.4'},
+  {q:'Customer says "sochke batata hoon." What should you do?',opts:['Say "offer sirf aaj tak hai" to create urgency','Respect it, offer to send summary, set specific follow-up date','Stop the conversation immediately','Call them repeatedly until they decide'],c:1,ex:'Respect the customer\'s need for time. Send a summary, set a follow-up date. Never pressure.',t:'3.5'},
+  {q:'Which is a pressure-close technique you should NEVER use?',opts:['"Let me summarize what we discussed"','"Take your time to think about it"','"Aaj sign karo warna offer khatam ho jayega"','"Shall I send you the details to review?"'],c:2,ex:'Fake urgency is manipulation. A good close confirms understanding and offers a clear next step without pressure.',t:'3.6'},
+  {q:'Before recommending any product, which questions must you ask? (Pick the best set)',opts:['Product preference, budget','Family, income, liabilities, existing insurance','Age, gender, occupation','Pan card number, bank details'],c:1,ex:'The 4 essential discovery questions: family/dependents, income, liabilities, existing insurance.',t:'3.1'},
+  {q:'Customer was mis-sold a ULIP 10 years ago. Says "insurance mein paisa doobta hai." Best response?',opts:['"ULIP aur yeh plan alag hain, yeh better hai"','Acknowledge bad experience, offer to show exactly what they\'ll get with no surprises','"Aapko galat bataya gaya tha, hum aisa nahi karte"','Skip the objection and show product features'],c:1,ex:'Acknowledge first. Then rebuild trust through complete transparency and disclosure. Never dismiss their experience.',t:'3.5'},
+  {q:'A customer with ₹50L existing term cover and stable income wants to save ₹1L/yr for child education. What do you recommend?',opts:['Another term plan for more cover','Non-par savings plan matching the education timeline','ULIP for maximum growth','Health insurance'],c:1,ex:'Protection is already covered. The need is savings with certainty for a specific goal. Non-par fits.',t:'3.2'},
+  {q:'Customer says "online sasta milta hai." What is the BEST response?',opts:['"Online plans are not reliable"','"We offer better products than online"','Acknowledge, then explain value of advice, product matching, and claim support','"Online mein fraud hota hai"'],c:2,ex:'Never bad-mouth online. Acknowledge the price difference, then focus on the value you add: right product selection, understanding, and service.',t:'3.5'},
+  {q:'When explaining a non-par savings plan, which must you ALWAYS mention?',opts:['The maximum possible return','That it is better than all other investments','The lock-in period and what happens if premiums stop early','The company\'s stock price'],c:2,ex:'Lock-in and surrender implications are mandatory disclosures. The customer must know before committing.',t:'3.4'},
+  {q:'Priya, 28, single, no dependents, no loans, earns ₹8L/yr. She says "mujhe insurance chahiye." What do you explore first?',opts:['Immediately recommend a ₹1Cr term plan','Ask what she wants to achieve — is it savings, protection for parents, or something else?','Recommend the most popular product','Tell her she doesn\'t need insurance'],c:1,ex:'She has no dependents or loans, so the standard protection pitch doesn\'t apply. Discovery first — find her actual need.',t:'3.1'},
+],
+'4': [
+  {q:'Which guardrail says you must always act in the customer\'s interest, even if another option is available?',opts:['Customer need first','Clear disclosure','Recommendation hierarchy','Always act in customer interest'],c:3,ex:'Guardrail 6: Always act in customer interest. When multiple products fit, recommend what best matches the customer\'s specific need.',t:'4.1'},
+  {q:'A rep says "Bajaj GWG guaranteed returns 7% milta hai." What\'s wrong?',opts:['Nothing — GWG is guaranteed','Rep is quoting returns without approved illustration','GWG doesn\'t have guaranteed returns','7% is too low an estimate'],c:1,ex:'You cannot quote specific return percentages unless showing the exact approved benefit illustration.',t:'4.3'},
+  {q:'A term sale is missing a disclosure. Customer doesn\'t know about suicide exclusion. Is this acceptable?',opts:['Yes, suicide exclusion is rare','Yes, only mention if customer asks','No — suicide exclusion must be disclosed','No, but only for policies above ₹1 crore'],c:2,ex:'Suicide exclusion (12 months) is a mandatory disclosure for all term insurance sales.',t:'4.2'},
+  {q:'Rep tells customer "yeh plan FD jaisa hai but better." How many compliance issues?',opts:['None — it\'s a simple comparison','One — FD comparison is misleading','Two — FD comparison AND "better" without basis','Three — FD comparison, "better" without basis, AND hiding differences'],c:3,ex:'Three issues: (1) FD comparison is misleading, (2) "better" without stated basis, (3) not disclosing lock-in/surrender differences.',t:'4.4'},
+  {q:'Customer asks "mera exact maturity kitna hoga?" You don\'t have the illustration. What do you say?',opts:['"Approximately ₹X lakhs"','"Bahut accha milega, tension mat lo"','"Let me get the exact numbers from the product illustration"','"Sab guaranteed hai, chinta mat karo"'],c:2,ex:'Exact maturity amounts need confirmation from official illustrations. Never approximate or guess.',t:'4.5'},
+  {q:'Before closing a non-par savings sale, which MUST be disclosed?',opts:['Only the maturity benefit','Only the death benefit','Premium commitment, lock-in, surrender loss in early years, GSV vs SSV','Only that it\'s not an FD'],c:2,ex:'Full disclosure: premium commitment for full PPT, lock-in, surrender loss, GSV guaranteed but SSV can change.',t:'4.3'},
+  {q:'A rep skips disclosure about surrender loss to "not scare the customer." Is this acceptable?',opts:['Yes — keep it positive','Yes — mention only if customer asks','No — hiding information is mis-selling','No, but only for policies above ₹5 lakhs premium'],c:2,ex:'Hiding material information to improve conversion is mis-selling, regardless of premium amount.',t:'4.4'},
+  {q:'Customer asks if the Special Surrender Value (SSV) is guaranteed. What is the correct answer?',opts:['Yes, SSV is always guaranteed','No — SSV can change based on economic conditions','SSV is the same as GSV','SSV doesn\'t exist in non-par plans'],c:1,ex:'GSV factors are guaranteed. SSV factors are NOT — the company can revise them. Always clarify this to the customer.',t:'4.3'},
+  {q:'A customer complains: "Nobody told me I\'d lose money if I surrender early." What went wrong?',opts:['The customer didn\'t read the policy','The rep failed to disclose surrender implications before the sale','Nothing — surrender loss is normal','The company changed the rules'],c:1,ex:'This is a disclosure failure. Surrender loss must be explained before the customer signs. It\'s the rep\'s responsibility.',t:'4.4'},
+  {q:'Which of these is NOT a mandatory disclosure for a term insurance sale?',opts:['No maturity benefit in pure term','Suicide exclusion in first 12 months','The company\'s annual profit report','Terminal illness benefit is acceleration, not additional'],c:2,ex:'Company profit reports are not a disclosure requirement for term sales. The other three are mandatory.',t:'4.2'},
+  {q:'A rep says to a customer: "Agar aapko kuch ho gaya toh bacchon ka kya hoga? Aaj hi sign karo!" What\'s wrong?',opts:['Nothing — it\'s effective selling','Using fear without suitability context AND pressure-closing — both are violations','Only the fear part is wrong','Only the pressure part is wrong'],c:1,ex:'Two violations: (1) Fear-only selling without proper need assessment, (2) pressure closing. Both violate guardrails.',t:'4.4'},
+  {q:'When should you say "let me check the official literature" instead of answering from memory?',opts:['Only when the customer insists on exact numbers','For exact premiums, maturity amounts, surrender values, rider details, eligibility, and tax treatment','Only for tax questions','Never — you should know everything by heart'],c:1,ex:'Exact numbers, eligibility, riders, and tax treatment must always be confirmed from official documents.',t:'4.5'},
+],
+};
+
+// Get quiz for a level — shuffled, pick 8
+function getQuiz(lvl){return shufflePick(QUESTION_POOLS[lvl],8);}
+
+// Active quiz (generated when quiz starts)
+let activeQuiz = [];
+
+// Benchmark data (seeded for demo)
+const BENCHMARKS={1:5.6,2:5.2,3:4.8,4:4.5};
+
+// ═══ RENDER ENGINE ═══
+
+function render(){
+  const app=document.getElementById('app');app.innerHTML='';
+  switch(S.screen){
+    case 'welcome':rWelcome(app);break;
+    case 'onboard':rOnboard(app);break;
+    case 'modeselect':rModeSelect(app);break;
+    case 'journey':rJourney(app);break;
+    case 'level':rLevel(app);break;
+    case 'module':rModule(app);break;
+    case 'quiz':rQuiz(app);break;
+    case 'result':rResult(app);break;
+    case 'celebrate':rCelebrate(app);break;
+    case 'chat':rChatMode(app);break;
+    case 'preprep':rPrePrep(app);break;
+    case 'prepbrief':rPrepBrief(app);break;
+    case 'apikey':rApiKey(app);break;
+  }
+  // Floating chat button (visible on modeselect, journey, preprep, prepbrief)
+  if(['modeselect','journey','preprep','prepbrief','level'].includes(S.screen)){
+    const existing=document.getElementById('fabChat');
+    if(!existing){
+      const fab=document.createElement('button');fab.id='fabChat';fab.className='fab-chat';fab.textContent='💬';
+      fab.title='Chat with Champ Tejani';
+      fab.onclick=()=>go('chat');
+      document.body.appendChild(fab);
+    }
+  }else{
+    const existing=document.getElementById('fabChat');
+    if(existing)existing.remove();
+  }
+}
+
+// ── Welcome ──
+function rWelcome(app){
+  const d=h('div',{class:'fade-up',style:{textAlign:'center',paddingTop:'40px'}});
+  // Logo area
+  d.appendChild(h('div',{style:{fontSize:'13px',fontWeight:'700',letterSpacing:'2px',color:'var(--maroon)'}},'CHAMP TEJANI'));
+  d.appendChild(h('div',{style:{fontSize:'26px',fontWeight:'800',color:'var(--dark)',marginTop:'6px'}},'Your Insurance Training Coach'));
+  d.appendChild(h('div',{style:{height:'16px'}}));
+
+  // What is Champ Tejani — feature cards
+  const features=[
+    {icon:'📚',title:'Learn',desc:'Master insurance products, selling skills, and compliance through bite-sized modules'},
+    {icon:'❓',title:'Quiz',desc:'Test yourself with dynamic questions. Score 80% to earn your belt and unlock the next level'},
+    {icon:'💬',title:'Chat',desc:'Ask anything — product features, customer suitability, objection handling, pitch scripts, disclosure checklists'},
+    {icon:'🥋',title:'Earn Belts',desc:'Progress from Seedling to Champ across 6 levels. Track your growth.'},
+  ];
+  const grid=h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px',maxWidth:'440px',margin:'0 auto',textAlign:'left'}});
+  features.forEach(f=>{
+    const card=h('div',{style:{padding:'14px',background:'var(--white)',border:'1px solid var(--border)',borderRadius:'12px'}});
+    card.innerHTML=`<div style="font-size:20px;margin-bottom:6px">${f.icon}</div><div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:4px">${f.title}</div><div style="font-size:11px;color:var(--muted);line-height:1.5">${f.desc}</div>`;
+    grid.appendChild(card);
+  });
+  d.appendChild(grid);
+  d.appendChild(h('div',{style:{height:'20px'}}));
+
+  // Who is it for
+  d.appendChild(h('div',{style:{fontSize:'12px',color:'var(--muted)',maxWidth:'400px',margin:'0 auto',lineHeight:'1.6'}},'Built for life insurance sales teams in corporate agency distribution. Covers Term and Non-Participating Savings products from ABSLI, Bajaj, Axis Max Life, and ICICI Prudential.'));
+  d.appendChild(h('div',{style:{height:'24px'}}));
+
+  // Name input
+  d.appendChild(h('div',{style:{fontSize:'14px',fontWeight:'600',color:'var(--dark)',marginBottom:'8px'}},"What's your name?"));
+  const inp=h('input',{type:'text',placeholder:'Enter your name',value:S.name,style:{width:'100%',maxWidth:'280px',padding:'14px 18px',fontSize:'16px',border:'2px solid var(--border)',borderRadius:'12px',outline:'none',textAlign:'center',background:'var(--white)'}});
+  inp.addEventListener('input',e=>S.name=e.target.value);
+  inp.addEventListener('focus',()=>inp.style.borderColor='var(--red)');
+  inp.addEventListener('blur',()=>inp.style.borderColor='var(--border)');
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&S.name.trim()){save();loadProgress();go(API_KEY.trim()?'onboard':hasApiKey()?'onboard':'apikey')}});
+  d.appendChild(inp);
+  d.appendChild(h('div',{style:{marginTop:'16px'}},[h('button',{class:'btn btn-red',style:{padding:'12px 48px',fontSize:'16px'},onClick:()=>{if(S.name.trim()){save();loadProgress();go(API_KEY.trim()?'onboard':hasApiKey()?'onboard':'apikey')}}},('Start →'))]));
+  app.appendChild(d);
+}
+
+// ── Onboard ──
+function rOnboard(app){
+  const d=h('div',{class:'fade-up',style:{textAlign:'center',paddingTop:'30px'}});
+  d.appendChild(h('div',{style:{fontSize:'22px',fontWeight:'700',color:'var(--dark)'}},'Welcome, '+S.name+'!'));
+  d.appendChild(h('div',{style:{fontSize:'14px',color:'var(--muted)',marginTop:'6px'}},"Here's your journey to becoming a Champ."));
+  d.appendChild(h('div',{style:{height:'20px'}}));
+
+  // Belt preview
+  const belts=[
+    {color:'#4ade80',label:'Green',name:'Seedling',lvl:'L1: Foundations'},
+    {color:'#60a5fa',label:'Blue',name:'Product Cadet',lvl:'L2: Our Products'},
+    {color:'#fb923c',label:'Orange',name:'Pitch Pro',lvl:'L3: Selling Skills'},
+    {color:'#a78bfa',label:'Purple',name:'Trust Builder',lvl:'L4: Compliance'},
+    {color:'#f87171',label:'Red',name:'Field Warrior',lvl:'L5: Role-Play'},
+    {color:'#fbbf24',label:'Gold',name:'CHAMP',lvl:'L6: Field Ready'},
+  ];
+  const beltGrid=h('div',{style:{display:'grid',gridTemplateColumns:'repeat(3, 1fr)',gap:'8px',maxWidth:'400px',margin:'0 auto'}});
+  belts.forEach(b=>{
+    const card=h('div',{style:{padding:'10px 8px',background:'var(--white)',border:'1px solid var(--border)',borderRadius:'10px',textAlign:'center'}});
+    card.innerHTML=`<div style="height:6px;border-radius:3px;background:${b.color};margin-bottom:8px"></div><div style="font-size:11px;font-weight:700;color:var(--dark)">${b.name}</div><div style="font-size:9px;color:var(--muted);margin-top:2px">${b.lvl}</div>`;
+    beltGrid.appendChild(card);
+  });
+  d.appendChild(beltGrid);
+  d.appendChild(h('div',{style:{height:'20px'}}));
+
+  // How it works
+  const steps=h('div',{style:{maxWidth:'400px',margin:'0 auto',textAlign:'left'}});
+  steps.innerHTML=`
+    <div style="font-size:14px;font-weight:700;color:var(--maroon);margin-bottom:10px">How it works:</div>
+    <div style="font-size:13px;color:var(--body);line-height:1.8">
+      <b>1.</b> Read short modules (3-5 min each) or skip to the quiz<br>
+      <b>2.</b> Score 80% on the quiz to earn your belt<br>
+      <b>3.</b> Each belt unlocks the next level<br>
+      <b>4.</b> Use <b>Chat</b> anytime to ask questions about products, pitches, or customers<br>
+      <b>5.</b> Earn all 6 belts to become a <b>CHAMP</b>
+    </div>
+  `;
+  d.appendChild(steps);
+
+  d.appendChild(h('div',{style:{marginTop:'24px'}},[h('button',{class:'btn btn-red',style:{padding:'12px 48px',fontSize:'16px'},onClick:()=>{lsSet('ct_onboarded_'+S.name.toLowerCase().replace(/\s+/g,'_'),'1');go('modeselect')}},"Let's Go →")]));
+  app.appendChild(d);
+}
+
+// ── API Key Setup ──
+function rApiKey(app){
+  // If CONFIG key is set (any non-empty value), skip this screen entirely
+  if(API_KEY&&API_KEY.trim().length>5){go('onboard');return;}
+  // Also skip if localStorage has a key
+  if(hasApiKey()){go('onboard');return;}
+  const existing=lsGet('ct_direct_key')||'';
+  const masked=existing?existing.slice(0,10)+'...'+existing.slice(-4):'';
+  const d=h('div',{class:'fade-up',style:{textAlign:'center',paddingTop:'50px'}});
+  d.appendChild(h('div',{style:{fontSize:'42px',marginBottom:'12px'}},'🔑'));
+  d.appendChild(h('div',{style:{fontSize:'22px',fontWeight:'700',color:'var(--dark)'}},'One-Time Setup'));
+  d.appendChild(h('div',{style:{fontSize:'14px',color:'var(--body)',lineHeight:'1.8',maxWidth:'420px',margin:'12px auto 0'}},'To enable the AI Chat feature, enter your Anthropic API key below.<br>This is saved only in your browser. Never shared.'));
+
+  if(masked){
+    d.appendChild(h('div',{style:{fontSize:'12px',color:'var(--green)',marginTop:'12px',padding:'8px 14px',background:'var(--light-green)',borderRadius:'8px',display:'inline-block'}},'✅ Key already saved: '+masked));
+  }
+
+  const inp=h('input',{type:'password',placeholder:'sk-ant-api03-...',value:'',style:{width:'100%',maxWidth:'360px',padding:'14px 18px',fontSize:'14px',border:'2px solid var(--border)',borderRadius:'12px',textAlign:'center',background:'var(--white)',marginTop:'20px',display:'block',marginLeft:'auto',marginRight:'auto'}});
+  inp.addEventListener('focus',()=>inp.style.borderColor='var(--red)');
+  inp.addEventListener('blur',()=>inp.style.borderColor='var(--border)');
+  d.appendChild(inp);
+
+  const statusEl=h('div',{id:'keyStatus',style:{fontSize:'13px',marginTop:'12px',minHeight:'20px'}});
+  d.appendChild(statusEl);
+
+  const btnRow=h('div',{style:{marginTop:'16px',display:'flex',gap:'10px',justifyContent:'center'}});
+
+  // Test & Save button
+  btnRow.appendChild(h('button',{class:'btn btn-red',style:{padding:'12px 32px',fontSize:'15px'},onClick:async()=>{
+    const key=inp.value.trim();
+    if(!key&&existing){go('onboard');return;}
+    if(!key||!key.startsWith('sk-')){statusEl.innerHTML='<span style="color:var(--red)">Enter a valid key starting with sk-</span>';return;}
+    statusEl.innerHTML='<span style="color:var(--muted)">Testing key...</span>';
+    const testModels=['claude-sonnet-4-6','claude-haiku-4-5-20251001','claude-sonnet-4-20250514','claude-3-5-sonnet-20241022'];
+    let worked=false;
+    for(const model of testModels){
+      try{
+        statusEl.innerHTML='<span style="color:var(--muted)">Testing '+model+'...</span>';
+        const resp=await fetch('https://api.anthropic.com/v1/messages',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+          body:JSON.stringify({model:model,max_tokens:20,messages:[{role:'user',content:'Say OK'}]})
+        });
+        if(resp.ok){
+          lsSet('ct_direct_key',key);
+          lsSet('ct_working_model',model);
+          statusEl.innerHTML='<span style="color:var(--green)">✅ Connected! Using '+model+'</span>';
+          setTimeout(()=>go('onboard'),800);
+          worked=true;break;
+        }else{
+          const err=await resp.json().catch(()=>({}));
+          if(resp.status===401||resp.status===403){
+            statusEl.innerHTML='<span style="color:var(--red)">❌ Invalid API key. Check at console.anthropic.com</span>';
+            worked=true;break; // don't try more models, key is bad
+          }
+          // Model not found, try next
+          continue;
+        }
+      }catch(e){continue;}
+    }
+    if(!worked)statusEl.innerHTML='<span style="color:var(--red)">❌ No compatible model found. Check your API account.</span>';
+  }},existing?'Update Key':'Test & Save'));
+
+  // Skip button if key already exists
+  if(existing){
+    btnRow.appendChild(h('button',{class:'btn btn-outline',style:{padding:'12px 24px',fontSize:'14px'},onClick:()=>go('onboard')},'Skip →'));
+  }
+
+  d.appendChild(btnRow);
+
+  // Skip link for people who just want learning (no chat)
+  d.appendChild(h('div',{style:{marginTop:'20px'}},[
+    h('button',{class:'btn btn-ghost',style:{fontSize:'12px'},onClick:()=>go('onboard')},'Skip — I only want to use Learning & Quiz')
+  ]));
+
+  app.appendChild(d);
+}
+
+// ── Journey Map ──
+function rJourney(app){
+  const d=h('div',{class:'fade-up'});
+  // Header
+  const hb=highestBelt();
+  d.appendChild(h('div',{style:{textAlign:'center',padding:'16px 0 8px'}},`<div style="font-size:13px;font-weight:700;letter-spacing:2px;color:var(--maroon)">CHAMP TEJANI</div><div style="font-size:20px;font-weight:800;color:var(--dark);margin-top:4px">${S.name}'s Training Journey</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${hb>0?'Current rank: <strong style="color:'+BELTS[hb-1].color+'">'+BELTS[hb-1].moniker+'</strong> — '+BELTS[hb-1].label+' earned':'Earn your first belt below'}</div>`));
+
+  // Belt progress track — scrollable, all 6 levels
+  const allBelts=[
+    ...BELTS.map((b,i)=>({...b,num:i+1,built:true})),
+    {num:5,label:'Red Belt',moniker:'Field Warrior',bg:'linear-gradient(90deg,#f87171,#ef4444)',color:'#b91c1c',built:false},
+    {num:6,label:'Gold Belt',moniker:'CHAMP',bg:'linear-gradient(90deg,#fbbf24,#d97706)',color:'#92400e',built:false},
+  ];
+  const scrollWrap=h('div',{class:'journey-scroll'});
+  const track=h('div',{class:'journey-track'});
+  allBelts.forEach((b,i)=>{
+    const passed=b.built&&isLevelPassed(b.num);
+    const unlocked=b.built&&isLevelUnlocked(b.num);
+    track.appendChild(h('div',{class:'journey-node',style:{background:passed?b.bg:(unlocked?'var(--white)':'var(--gray)'),color:passed?'white':(unlocked?b.color:'var(--muted)'),border:passed?'none':`2px solid ${unlocked?b.color:'var(--border)'}`}},String(b.num)));
+    if(i<allBelts.length-1)track.appendChild(h('div',{class:'journey-line',style:{background:passed&&allBelts[i+1].built&&isLevelPassed(allBelts[i+1].num)?allBelts[i+1].bg:(passed?allBelts[i+1].bg:'var(--border)')}}));
+  });
+  scrollWrap.appendChild(track);
+  const labels=h('div',{class:'journey-labels'});
+  allBelts.forEach(b=>labels.appendChild(h('span',null,b.moniker)));
+  scrollWrap.appendChild(labels);
+  d.appendChild(scrollWrap);
+  d.appendChild(h('div',{style:{height:'20px'}}));
+
+  // Level cards
+  BELTS.forEach((b,i)=>{
+    const lvl=i+1;const passed=isLevelPassed(lvl);const unlocked=isLevelUnlocked(lvl);
+    const done=(S['l'+lvl+'_done']||[]).length;const total=MODULES[lvl].length;
+    const card=h('div',{class:'lvl-card'+(unlocked?'':' locked'),onClick:()=>{if(unlocked){S.lvl=lvl;go('level')}}});
+    // Belt visual
+    const beltDiv=h('div',{style:{width:'60px',flexShrink:'0'}});
+    beltDiv.appendChild(h('div',{class:'belt-vis'+(unlocked?'':' belt-locked'),style:{background:b.bg,width:'60px'}},(passed?'✓ ':'')+b.label.split(' ')[0]));
+    card.appendChild(beltDiv);
+    // Info
+    const info=h('div',{style:{flex:'1'}});
+    info.appendChild(h('div',{style:{fontSize:'14px',fontWeight:'700',color:unlocked?'var(--dark)':'var(--muted)'}},`Level ${lvl}: ${b.level}`));
+    info.appendChild(h('div',{style:{fontSize:'11px',color:'var(--muted)',marginTop:'2px'}},passed?`✅ ${b.moniker} — Belt earned`:unlocked?`${done}/${total} modules done`:'🔒 Complete Level '+(lvl-1)+' to unlock'));
+    if(unlocked&&!passed){const pb=h('div',{class:'pbar',style:{marginTop:'4px'}});pb.appendChild(h('div',{class:'pfill',style:{width:(done/total*100)+'%'}}));info.appendChild(pb);}
+    card.appendChild(info);
+    // Arrow
+    card.appendChild(h('div',{style:{color:unlocked?'var(--red)':'var(--muted)',fontSize:'16px',flexShrink:'0'}},unlocked?'▶':'🔒'));
+    d.appendChild(card);
+  });
+
+  // Levels 5 & 6 — Coming Soon
+  const upcoming=[
+    {num:5,label:'Red',level:'Role-Play Certification',moniker:'Field Warrior',bg:'linear-gradient(90deg,#f87171,#ef4444)'},
+    {num:6,label:'Gold',level:'Field Ready',moniker:'CHAMP',bg:'linear-gradient(90deg,#fbbf24,#d97706)'},
+  ];
+  upcoming.forEach(u=>{
+    const card=h('div',{class:'lvl-card locked'});
+    const beltDiv=h('div',{style:{width:'60px',flexShrink:'0'}});
+    beltDiv.appendChild(h('div',{class:'belt-vis belt-locked',style:{background:u.bg,width:'60px'}},u.label));
+    card.appendChild(beltDiv);
+    const info=h('div',{style:{flex:'1'}});
+    info.appendChild(h('div',{style:{fontSize:'14px',fontWeight:'700',color:'var(--muted)'}},`Level ${u.num}: ${u.level}`));
+    info.appendChild(h('div',{style:{fontSize:'11px',color:'var(--muted)',marginTop:'2px'}},'🔒 Coming soon — '+u.moniker));
+    card.appendChild(info);
+    card.appendChild(h('div',{style:{color:'var(--muted)',fontSize:'12px',flexShrink:'0'}},'🔜'));
+    d.appendChild(card);
+  });
+
+  // Bottom actions
+  d.appendChild(h('div',{style:{height:'16px'}}));
+  const btm=h('div',{style:{display:'flex',justifyContent:'center',gap:'12px',paddingBottom:'20px'}});
+  btm.appendChild(h('button',{class:'btn btn-ghost',style:{fontSize:'12px'},onClick:()=>go('modeselect')},'← Mode Select'));
+  btm.appendChild(h('button',{class:'btn btn-ghost',style:{fontSize:'12px'},onClick:resetAll},'🔄 Reset Progress'));
+  d.appendChild(btm);
+  app.appendChild(d);
+}
+
+// ── Level Overview ──
+function rLevel(app){
+  const lvl=S.lvl;const b=BELTS[lvl-1];const mods=MODULES[lvl];const done=S['l'+lvl+'_done']||[];
+  const d=h('div',{class:'fade-up'});
+  d.appendChild(h('div',{style:{textAlign:'center',padding:'12px 0 14px'}},`<div style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;color:${b.color};background:${b.color}15;padding:3px 12px;border-radius:4px;text-transform:uppercase">LEVEL ${lvl}</div><div style="font-size:20px;font-weight:800;color:var(--dark);margin-top:6px">${b.level}</div><div style="font-size:12px;color:var(--muted);margin-top:3px">Complete the modules, then take the quiz to earn your ${b.label}.</div>`));
+  // Progress
+  const pct=Math.round(done.length/mods.length*100);
+  d.appendChild(h('div',{style:{fontSize:'12px',color:'var(--muted)'}},done.length+' of '+mods.length+' modules completed'));
+  const pb=h('div',{class:'pbar'});pb.appendChild(h('div',{class:'pfill',style:{width:pct+'%'}}));d.appendChild(pb);
+  d.appendChild(h('div',{style:{height:'12px'}}));
+  // Modules
+  mods.forEach(mod=>{
+    const isDone=done.includes(mod.id);
+    const item=h('div',{class:'mod-item',onClick:()=>goMod(lvl,mod.id)});
+    const left=h('div',{style:{display:'flex',alignItems:'center',flex:'1'}});
+    left.appendChild(h('div',{class:'acc-num',style:{background:isDone?'var(--light-green)':'var(--light-red)',color:isDone?'var(--green)':'var(--red)'}},mod.id.split('.')[1]));
+    const info=h('div');info.appendChild(h('div',{style:{fontSize:'13px',fontWeight:'600'}},mod.icon+' '+mod.title));
+    info.appendChild(h('div',{style:{fontSize:'11px',color:'var(--muted)',marginTop:'1px'}},mod.format==='magazine'?'📖 Reading':mod.format==='slides'?'🎴 Slides':mod.format==='accordion'?'📋 Reference':'💬 Conversation'));
+    left.appendChild(info);item.appendChild(left);
+    item.appendChild(h('div',{style:{color:isDone?'var(--green)':'var(--muted)',fontSize:'12px'}},isDone?'✅':'▶'));
+    d.appendChild(item);
+  });
+  d.appendChild(h('div',{style:{height:'14px'}}));
+  d.appendChild(h('button',{class:'btn btn-maroon btn-full',style:{padding:'13px'},onClick:()=>goQuiz(lvl)},'❓ Take the Quiz'));
+  d.appendChild(h('div',{style:{textAlign:'center',fontSize:'12px',color:'var(--muted)',marginTop:'6px'}},'You can take the quiz anytime.'));
+  d.appendChild(h('div',{style:{height:'10px'}}));
+  d.appendChild(h('button',{class:'btn btn-ghost btn-full',onClick:()=>go('journey')},'← Back to Journey'));
+  app.appendChild(d);
+}
+
+// ═══ MODULE RENDERER ═══
+// Routes to the correct content based on S.lvl and S.modScreen
+
+function rModule(app){
+  const key=S.modScreen; // e.g. '1.1', '2.3'
+  const fn=MOD_CONTENT[key];
+  if(fn)fn(app);
+  else{
+    // Fallback: module content not yet written
+    const d=h('div',{class:'fade-up',style:{textAlign:'center',paddingTop:'60px'}});
+    d.appendChild(h('div',{style:{fontSize:'36px',marginBottom:'12px'}},'📝'));
+    d.appendChild(h('div',{style:{fontSize:'18px',fontWeight:'700',color:'var(--dark)'}},'Module '+key));
+    d.appendChild(h('div',{style:{fontSize:'14px',color:'var(--muted)',marginTop:'8px',marginBottom:'24px'}},'Content coming soon!'));
+    d.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(S.lvl,key);go('level')}},'Mark as Done & Go Back'));
+    app.appendChild(d);
+  }
+}
+
+// Module content functions - each renders a complete module
+const MOD_CONTENT = {};
+
+// ═══ LEVEL 1 MODULES ═══
+
+MOD_CONTENT['1.1']=function(app){
+  const d=h('div',{class:'card fade-up'});
+  d.innerHTML=`<div class="mag-hero" style="background:linear-gradient(135deg,var(--maroon),var(--red))"><div class="badge">MODULE 1.1</div><h2>What is Insurance?</h2><p>The most basic idea you need to understand.</p></div>
+  <div class="mag-sec"><h3>The Simple Idea</h3><p>Imagine 100 people each put ₹100 into a common box. That's ₹10,000 total.</p><p>If one person faces a big problem — say they die and their family needs money — the box pays out a large amount to that family.</p><p>Not everyone will face the problem. But the one who does gets help from everyone's small contribution.</p><div class="mag-callout"><strong>That is insurance.</strong> Many people contribute small amounts so that the few who face a loss get financial support.</div></div>
+  <div class="mag-sec"><h3>How It Works in Real Life</h3><p>Many people pay a small amount regularly. This is called a <strong>premium</strong>. The insurance company collects all premiums.</p><p>When something bad happens to one person, the company pays a large amount. This large amount is called the <strong>sum assured</strong> or <strong>benefit</strong>.</p></div>
+  <div class="mag-sec"><h3>What is Life Insurance?</h3><p>Life insurance covers the risk of dying too early. If the person who bought the policy dies, the family gets money to:</p><div style="padding:10px 14px;background:var(--light);border-radius:8px;margin:8px 0;font-size:14px">✦ Pay the home loan EMI<br>✦ Cover children's school and college fees<br>✦ Manage everyday expenses<br>✦ Maintain their standard of living</div></div>
+  <div class="mag-sec"><h3>Your Role</h3><p>You are not just selling a product. You are helping families protect themselves against the worst day of their lives.</p><div class="mag-key"><strong>🔑 Key Takeaway:</strong> Insurance = many people contribute small amounts so that the few who face a loss get financial support.</div></div>`;
+  const ft=h('div',{class:'mag-footer'});ft.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));ft.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(1,'1.1');go('level')}},'Done ✓'));d.appendChild(ft);app.appendChild(d);
+};
+
+MOD_CONTENT['1.2']=function(app){
+  const slides=[
+    {tag:'NEED 1 OF 5',title:'🛡️ Protection',body:'<strong>"If something happens to me, my family should be okay."</strong><br><br>This is the most important reason. A person with a home loan, young children, or a dependent spouse needs protection. They want their family to survive financially without them.',hl:'Example: Father with ₹50L home loan and 2 school-going children — needs ₹1 crore+ protection.'},
+    {tag:'NEED 2 OF 5',title:'💰 Savings',body:'<strong>"I want to save for a future goal with certainty."</strong><br><br>Some people want to save for child\'s education, daughter\'s wedding, or retirement. They want a fixed amount at a fixed time. No market risk.',hl:'Example: Mother wants ₹10 lakhs guaranteed in 12 years for daughter\'s college.'},
+    {tag:'NEED 3 OF 5',title:'📅 Regular Income',body:'<strong>"I want regular income after I retire."</strong><br><br>Some people want a guaranteed monthly or yearly income starting at a future date. Like creating their own pension.',hl:'Example: A 40-year-old wants ₹50,000/month starting at age 60, for life.'},
+    {tag:'NEED 4 OF 5',title:'📈 Growth',body:'<strong>"I want my money to grow. I\'m okay with risk."</strong><br><br>These people are comfortable with market-linked products like ULIPs. Higher potential returns, but values can go up or down.',hl:'Not in our current product focus — but good to know when a customer asks.'},
+    {tag:'NEED 5 OF 5',title:'🧾 Tax Planning',body:'<strong>"I want to save tax."</strong><br><br>Some buy insurance mainly for tax saving under Section 80C or 10(10D). Valid, but should not be the ONLY reason. A good rep finds the <strong>real need</strong> behind the tax need.',hl:null},
+    {tag:'THE GOLDEN RULE',title:'🎯 Find the Need First',body:'If you don\'t understand the need, you\'ll recommend the wrong product.<br><br>Protection need → don\'t sell savings plan.<br>Savings need → don\'t sell ULIP.',hl:'<strong>🔑 Key Takeaway:</strong> 5 need states — Protection, Savings, Income, Growth, Tax. Find which one the customer is in.'},
+  ];
+  rSlides(app,slides,'1.2',1);
+};
+
+MOD_CONTENT['1.3']=function(app){
+  const items=[
+    {title:'Term Insurance (Pure Protection)',body:'You pay a premium. If you die during the policy, your family gets a large sum. If you survive, you get nothing back (in the pure version).<br><br>Premium is very low because there is no savings part. Like paying for a security guard — no refund if nothing happens.<br><br>Some plans have "Return of Premium" — get premiums back on survival, but premium is higher.'},
+    {title:'Non-Participating Savings (Guaranteed)',body:'Pay premiums for a fixed number of years. At the end, get a <strong>guaranteed amount</strong> — fixed when you buy.<br><br>Some plans give guaranteed income every year after a period.<br><br>"Non-participating" = you don\'t share in company profits. Benefit is fixed. No surprises.<br><br>Also includes life cover — death benefit for family.'},
+    {title:'Participating Plans (With Bonus)',body:'Similar to savings, but includes <strong>bonuses</strong> that depend on company performance.<br><br>Bonuses are <strong>NOT guaranteed</strong> — can be more or less each year.<br><br>Example: LIC endowment plans.'},
+    {title:'ULIPs (Market-Linked)',body:'Premium invested in stock market. Returns depend on market — can go up or down.<br><br>Higher potential, higher risk. Not for people who want certainty.'},
+  ];
+  rAccordion(app,items,'1.3',1,'MODULE 1.3','📋 Types of Life Insurance','Click each type to learn.',
+    '<strong>For our work:</strong> We mainly sell <strong>Term Insurance</strong> and <strong>Non-Participating Savings Plans</strong>. Specific products in Level 2.',
+    '<strong>🔑 Key Takeaway:</strong> Term = pure protection, low premium, no maturity. Non-Par = guaranteed returns, higher premium, money locked in.');
+};
+
+MOD_CONTENT['1.4']=function(app){
+  const items=[
+    {title:'Premium',body:'The amount paid regularly (monthly, yearly) to keep the policy active. Stop paying → policy can lapse.'},
+    {title:'Sum Assured (SA)',body:'The main amount the company promises to pay. Usually paid on death. Think of it as "coverage amount."'},
+    {title:'Policy Term',body:'How long the policy lasts. 30-year term = covered for 30 years.'},
+    {title:'Premium Paying Term (PPT)',body:'How long you pay premiums. Can be shorter than policy term. Example: Pay 10 years, covered 30 years.'},
+    {title:'Maturity Benefit',body:'Amount paid if customer survives to end. Pure term = NO maturity. Savings plans = yes.'},
+    {title:'Death Benefit',body:'Amount paid to family if the person dies during policy term.'},
+    {title:'Nominee',body:'Person who receives money if policyholder dies.'},
+    {title:'Surrender',body:'Closing policy early. In early years, get back LESS than paid.'},
+    {title:'Surrender Value',body:'Amount received on surrender. Two types: GSV (Guaranteed — fixed) and SSV (Special — can change).'},
+    {title:'Lapse',body:'Policy becomes inactive when premiums stop. Lapsed policy = no benefits.'},
+    {title:'Paid-Up',body:'Premiums stop but policy continues with reduced benefits (if enough premiums were paid).'},
+    {title:'Grace Period',body:'Extra 30 days to pay missed premium. Policy stays active during this time.'},
+    {title:'Revival',body:'Restarting a lapsed policy. Pay arrears + interest + sometimes medical check.'},
+    {title:'Free Look Period',body:'First 30 days after getting policy. Can return it and get most money back.'},
+  ];
+  rAccordion(app,items,'1.4',1,'MODULE 1.4','📝 Key Terms','Click each term to see its meaning.',null,
+    '<strong>🔑 Key Takeaway:</strong> These terms come up in every customer conversation. Know them well enough to explain simply.');
+};
+
+MOD_CONTENT['1.5']=function(app){
+  const d=h('div',{class:'card fade-up'});
+  d.innerHTML=`<div class="mag-hero" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)"><div class="badge">MODULE 1.5</div><h2>Guaranteed vs Non-Guaranteed</h2><p>Getting this wrong leads to customer complaints.</p></div>
+  <div class="mag-sec"><h3>Guaranteed = Written in the Contract</h3><p>The <strong>exact amount is in the policy document</strong> from day one. Company MUST pay it. Doesn't depend on market or company profits.</p><div class="mag-callout"><strong>Example:</strong> "Maturity benefit: ₹10,00,000" — customer WILL get ₹10 lakhs. No more, no less.</div></div>
+  <div class="mag-sec"><h3>Non-Guaranteed = Can Change</h3><p>Amount <strong>can go up or down</strong>. Depends on company performance or economic conditions.</p><div class="mag-callout"><strong>Example:</strong> "Projected maturity at 8%: ₹15,00,000" — NOT guaranteed. Could be higher or lower.</div></div>
+  <div class="mag-sec"><h3>What is "Non-Participating"?</h3><p><strong>Non-participating</strong> = customer does NOT share in company profits. Everything guaranteed upfront.</p><p><strong>Participating</strong> = customer shares in profits through bonuses — but bonuses vary.</p></div>
+  <div class="mag-sec"><h3>⚠️ The Danger Zone</h3><div class="mag-warn">Biggest mistakes reps make:<br><br>✦ Saying "guaranteed" when it's not<br>✦ Showing projections and letting customer think it's a promise<br>✦ Saying "you WILL get ₹X" when the product only PROJECTS ₹X</div><p style="margin-top:10px"><strong>In our Non-Par products:</strong> Maturity, income payouts, GA = genuinely guaranteed. But SSV (Special Surrender Value) is NOT guaranteed.</p></div>
+  <div class="mag-sec"><h3>The Rule</h3><div class="mag-callout"><strong>"Let me check the exact details from the policy document and confirm."</strong><br><br>NEVER guess. Better to check than say something wrong.</div><div class="mag-key"><strong>🔑 Key Takeaway:</strong> Guaranteed = fixed in contract. Non-guaranteed = can change. Never mix them up.</div></div>`;
+  const ft=h('div',{class:'mag-footer'});ft.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));ft.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(1,'1.5');go('level')}},'Done ✓'));d.appendChild(ft);app.appendChild(d);
+};
+
+MOD_CONTENT['1.6']=function(app){
+  rChat(app,[
+    `${S.name}, let's talk about your role. You work for a <strong>corporate agency</strong>. That means you can sell insurance from multiple companies — not just one.`,
+    `This is a big advantage — you can offer the customer a <strong>choice</strong>. But it also means you have a responsibility: recommend what is <strong>right for the customer</strong>, not just what's available.`,
+    `<strong>5 things you must always do:</strong><br><br>1. <strong>Understand the need first</strong> — Why is the customer here?<br>2. <strong>Recommend the right category</strong> — Protection? Suggest term. Savings? Suggest non-par.<br>3. <strong>Explain clearly</strong> — Simple words. Check understanding.<br>4. <strong>Disclose honestly</strong> — Lock-ins, surrender losses, commitments.<br>5. <strong>Don't oversell</strong> — Never promise what the product doesn't deliver.`,
+    `<div class="mag-warn" style="margin:0"><strong>NEVER do these:</strong><br><br>✦ Push a product without understanding the need<br>✦ Say "best product" without explaining why<br>✦ Hide information to make the sale happen<br>✦ Say projected returns are guaranteed<br>✦ Say "it's just like an FD"</div>`,
+    `<strong>IRDAI</strong> is the government body that regulates insurance in India. They protect customers. Breaking rules → penalties, license issues, lost trust.`,
+    `<div class="mag-key" style="margin:0"><strong>🔑 Key Takeaway:</strong> You are an advisor, not just a seller. Match the right product to the right customer, and be honest about what it can and cannot do.</div>`,
+  ],'1.6',1);
+};
+
+// ═══ LEVEL 2-4 MODULE STUBS ═══
+// To keep file manageable, Levels 2-4 use content summaries.
+// Full content matches the approved text from our planning.
+
+// I'll add the key modules for each level. The pattern is identical to Level 1.
+// For brevity, I'll implement the most important modules per level fully,
+// and use the "mark done" fallback for the rest (they can be filled in iteratively).
+
+// Level 2
+MOD_CONTENT['2.1']=function(app){
+  const slides=[
+    {tag:'SLIDE 1 OF 6',title:'What is Term Insurance?',body:'The simplest life insurance. Pay premium → if you die, family gets a large sum. No savings, no investment, no maturity (in pure form).<br><br>Like paying for a security guard. No refund if nothing happens. You paid for protection.',hl:null},
+    {tag:'SLIDE 2 OF 6',title:'Why is the Premium So Low?',body:'100% of premium goes to protection. No savings component.<br><br>A 30-year-old can get ₹1 crore cover for just a few thousand per year. Compare to savings plans needing ₹1-2 lakh/year.<br><br><strong>High cover at low cost — that\'s the whole point.</strong>',hl:null},
+    {tag:'SLIDE 3 OF 6',title:'Return of Premium (ROP)',body:'Customer says "I don\'t want to pay and get nothing back."<br><br>ROP option: survive the term, get all premiums back.<br><br>But: premium is much higher, the "return" is just your own money (no interest), and inflation reduces its real value.',hl:'ROP solves a genuine objection. But explain the trade-off honestly.'},
+    {tag:'SLIDE 4 OF 6',title:'Death Benefit — How Much?',body:'Usually highest of:<br><br>(a) A multiple of annual premium (10x or 11x)<br>(b) 105% of total premiums paid<br>(c) The Sum Assured chosen<br><br>Exact formula varies by insurer. ABSLI = 11x AP. AMLI = 10x AP.<br><br>Customer always gets at least the SA they chose.',hl:null},
+    {tag:'SLIDE 5 OF 6',title:'What if You Stop Paying?',body:'<strong>Pure term:</strong> Policy lapses. All cover stops. No surrender value. Nothing back.<br><br><strong>ROP variants:</strong> May get some surrender value after minimum premiums.<br><br><strong>Critical disclosure:</strong> Some customers assume they\'ll still have cover if they stop. In pure term, they won\'t. Tell them clearly.',hl:null},
+    {tag:'SLIDE 6 OF 6',title:'Key Takeaway',body:'Term = maximum protection at minimum cost.<br><br>Not about "getting money back." It\'s about making sure family is safe if the worst happens.<br><br><strong>Every customer with dependents and liabilities should consider term first.</strong>',hl:'<strong>🔑 Your job:</strong> Help customers see term as a foundation, not a waste.'},
+  ];
+  rSlides(app,slides,'2.1',2);
+};
+
+MOD_CONTENT['2.2']=function(app){
+  const d=h('div',{class:'card fade-up'});
+  d.innerHTML=`<div class="mag-hero" style="background:linear-gradient(135deg,#1e3a5f,#3b82f6)"><div class="badge">MODULE 2.2</div><h2>ABSLI Super Term Plan</h2><p>The most feature-rich term plan in our range.</p></div>
+  <div class="mag-sec"><h3>3 Plan Options</h3><p><strong>Option 1: Level Cover</strong> — SA stays same throughout. Pure protection. No maturity.</p><p><strong>Option 2: Increasing Cover</strong> — SA increases 5%/year (simple), capped at 200%. Good for inflation protection. No maturity.</p><p><strong>Option 3: Level Cover + ROP</strong> — Same death benefit as Option 1, but get total premiums back on survival.</p></div>
+  <div class="mag-sec"><h3>Death Benefit</h3><p>Highest of: <strong>11x annualised premium</strong>, OR <strong>105% total premiums paid</strong>, OR <strong>effective Sum Assured</strong>.</p><p>Payout options: Lumpsum / Monthly Income / Income + Lumpsum (chosen at inception, can't change).</p></div>
+  <div class="mag-sec"><h3>⭐ Unique Features</h3><div class="mag-callout"><strong>Early Exit Value (Options 1 & 2 only)</strong><br>Get 100% premiums back. Conditions: age 60-75, after 30th year, maturity age ≥70, not last 5 years.<br><br><strong>This exists ONLY in ABSLI. Never say other plans have it.</strong></div><div class="mag-callout"><strong>Cover Continuance Benefit (Options 1 & 2)</strong><br>Defer premium up to 12 months, cover continues. After 5 years, max 3 times.</div><div class="mag-callout"><strong>Enhanced Life Stage Protection (Options 1 & 3)</strong><br>Increase SA on marriage (50%, max ₹50L), childbirth (25%, max ₹25L), home loan (50%, max ₹50L). No medical exam.</div><div class="mag-callout"><strong>Instant Payment on Claim</strong><br>₹1L (SA≤1Cr) or ₹2L (SA>1Cr) within 1 working day. After 3-year waiting period.</div></div>
+  <div class="mag-sec"><h3>Surrender & Lapse</h3><p><strong>Options 1 & 2:</strong> No surrender value. Unexpired risk premium only (35% factor).</p><p><strong>Option 3:</strong> SV after 1 full year. Higher of GSV or SSV after 2 years.</p><div class="mag-warn"><strong>Suicide:</strong> Within 12 months — higher of unexpired risk premium/SV or total premiums paid.<br><strong>Terminal Illness:</strong> Excluded if caused by self-inflicted injury.</div></div>
+  <div class="mag-sec"><div class="mag-key"><strong>🔑 Key Takeaway:</strong> Most feature-rich term plan in our range. Early Exit Value and Cover Continuance are unique to ABSLI. Never generalize to other plans.</div></div>`;
+  const ft=h('div',{class:'mag-footer'});ft.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));ft.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(2,'2.2');go('level')}},'Done ✓'));d.appendChild(ft);app.appendChild(d);
+};
+
+MOD_CONTENT['2.3']=function(app){
+  const items=[
+    {title:'Axis Max Life Smart Secure Plus',body:'Pure risk by default. ROP variant available. Death benefit: highest of 10x AP, 105% TPP, or absolute amount.<br><br><strong>Key features:</strong> Joint Life option, Accident Cover, Premium Break (PT>30, PPT>21), SA Top Up, coverage to age 85.<br><br><strong>POS warning:</strong> 90-day waiting period for death benefit on POS channel (waived for accidents).<br><br><strong>Unique:</strong> Joint Life, Premium Break, coverage to 85.'},
+    {title:'Bajaj Life eTouch II',body:'Life Shield ROP variant available.<br><br><strong>Terminal Illness:</strong> SA ≤₹2Cr = full SA paid, policy ends. SA >₹2Cr = ₹2Cr paid + balance continues, premiums waived.<br><br><strong>Maturity (ROP):</strong> Total premiums as lumpsum. <strong>OR 5 yearly installments with 20% increase</strong> — unique to Bajaj.<br><br><strong>Surrender (ROP):</strong> After 1 year, higher of GSV/SSV, capped at 100% TPP.<br><br><strong>Suicide:</strong> 12 months, higher of 80% TPP or termination value.'},
+    {title:'ICICI Pru iProtect Smart Plus',body:'3 Variants: <strong>Life</strong> (pure term), <strong>Life Plus</strong> (+Accidental Death Benefit throughout), <strong>Life Rebalancing</strong> (+ADB first 10yr, SA rebalances).<br><br><strong>Death Benefit (RP/LP):</strong> Highest of 7x AP, 105% TPP, or SA on Death.<br><strong>Single Pay:</strong> Higher of 125% single premium or SA.<br><br><strong>4 Payout Options:</strong> Lump Sum, Income (monthly 10yr), Lump Sum+Income, Increasing Income (10yr, 145% total).<br><br><strong>Key Features:</strong><br>Insta Payment ₹3L within 1 day (SA≥₹1Cr, after 3yr). Premium Break (after 5yr, skip 1yr). Smart Exit Benefit. Life Stage Protection (Regular Pay): Marriage 50%, Child 25%, Home Loan 100%. Change PPT Regular→Limited after 3yr. 15% discount for women. Non-tobacco rates.<br><br><strong>TI:</strong> Accelerates death benefit. Not for POS.<br><strong>POS:</strong> 90-day waiting (waived for accident).<br><strong>No maturity benefit.</strong>'},
+    {title:'⚠️ Don\'t Confuse! — Quick Reference',body:'<strong>Early Exit Value</strong> → ABSLI only<br><strong>5-installment maturity (+20%)</strong> → Bajaj eTouch only<br><strong>Joint Life</strong> → AMLI SSP only<br><strong>Insta Payment ₹3L</strong> → ICICI IPS only<br><strong>Smart Exit Benefit</strong> → ICICI IPS only<br><strong>Life Rebalancing variant</strong> → ICICI IPS only<br><strong>Premium Break (5yr)</strong> → AMLI SSP (PT>30) and ICICI IPS (after 5yr)<br><strong>Coverage to 85</strong> → AMLI SSP<br><br><strong>Golden rule:</strong> Never say "all term plans have this."'},
+  ];
+  rAccordion(app,items,'2.3',2,'MODULE 2.3','📋 Other Term Products','Click each product to learn.',null,null);
+};
+
+MOD_CONTENT['2.4']=function(app){
+  const slides=[
+    {tag:'SLIDE 1 OF 6',title:'What is a Non-Par Savings Plan?',body:'Pay premiums for a fixed number of years (often 8-12). Get a <strong>guaranteed amount</strong> back — as lump sum, regular income, or both.<br><br>"Non-participating" = benefit is fixed. Doesn\'t depend on company profits or stock market.<br><br>Also includes death benefit — life cover built in.',hl:null},
+    {tag:'SLIDE 2 OF 6',title:'How is it Different from an FD?',body:'Customers always ask this. The honest answer: <strong>No, it\'s NOT like an FD.</strong><br><br>FD: No lock-in, withdraw anytime. Insurance: Long lock-in (8-12 years).<br>FD: No life cover. Insurance: Death benefit included.<br>FD: Rate changes at renewal. Insurance: Benefit fixed for full term.<br>FD: No premium commitment. Insurance: Must pay every year.',hl:'<strong>⚠️ Never say "yeh FD jaisa hai."</strong> That is misleading and a compliance violation.'},
+    {tag:'SLIDE 3 OF 6',title:'The Lock-In Reality',body:'<strong>Pay all premiums for full PPT</strong> → get full guaranteed benefit.<br><strong>Stop before 1 year</strong> → lapses, zero benefit, money lost.<br><strong>Stop after 1 year</strong> → paid-up with much reduced benefits.<br><strong>Surrender early</strong> → get back LESS than premiums paid.<br><br><strong>Ask the customer:</strong> "Can you comfortably pay ₹X every year for Y years?"',hl:null},
+    {tag:'SLIDE 4 OF 6',title:'Guaranteed vs Non-Guaranteed Parts',body:'<strong>Guaranteed:</strong> Maturity benefit, income payouts, Guaranteed Additions, GSV factors.<br><br><strong>NOT guaranteed:</strong> SSV (Special Surrender Value) — company can revise based on economic conditions.<br><br>Must tell customer: "GSV is guaranteed but SSV can change."',hl:null},
+    {tag:'SLIDE 5 OF 6',title:'Who Should Buy?',body:'<strong>Good fit:</strong> Wants certainty, has a specific future goal, can commit 8-12 years, doesn\'t need money short-term, has protection covered already.<br><br><strong>Not a good fit:</strong> Might need money within 3-5 years, can\'t afford premium commitment, wants high growth, has no term insurance but has dependents.',hl:null},
+    {tag:'SLIDE 6 OF 6',title:'Key Takeaway',body:'Non-par = certainty. Guarantee is real. But so is the lock-in.<br><br>A good rep explains both — the benefit AND the trade-off. That builds trust.',hl:'<strong>🔑 Remember:</strong> Guarantee is a strength. Lock-in is a trade-off. Present both.'},
+  ];
+  rSlides(app,slides,'2.4',2);
+};
+
+MOD_CONTENT['2.5']=function(app){
+  const d=h('div',{class:'card fade-up'});
+  d.innerHTML=`<div class="mag-hero" style="background:linear-gradient(135deg,#b91c1c,#f97316)"><div class="badge">MODULE 2.5</div><h2>Bajaj GWG & Goal Suraksha</h2><p>3 variants for 3 different life goals.</p></div>
+  <div class="mag-sec"><h3>3 Variants</h3><p><strong>Variant 1: Wealth Creation</strong> — Lump sum maturity + Guaranteed Additions. Best for: milestone goals.</p><p><strong>Variant 2: Assured Income</strong> — Income installments + ROP at end. Once started, income continues even if person dies.</p><p><strong>Variant 3: Second Income</strong> — Survival benefit as income. With/without ROP. Best for: supplementary income.</p><p>Can combine variants at inception. Cannot change later.</p></div>
+  <div class="mag-sec"><h3>Guaranteed Additions & Income Boosters</h3><p>Extra amounts added yearly. Percentages <strong>fixed at inception</strong> — genuinely guaranteed.</p><div class="mag-callout">Don't call these "bonuses." Bonuses are for participating plans and can vary. GA/IB are fixed.</div></div>
+  <div class="mag-sec"><h3>Surrender</h3><p>GSV: after 2 full premiums (PPT≥5yr) or 1 (PPT<5yr). GSV factors = <strong>guaranteed</strong>.</p><p>SSV factors = <strong>NOT guaranteed</strong>, can change.</p><p>Customer gets higher of GSV or SSV. Early years = less than premiums paid.</p><div class="mag-warn"><strong>Disclose:</strong> "If you surrender early, you'll likely get back less than you paid."</div></div>
+  <div class="mag-sec"><h3>Lapse & Revival</h3><p>&lt;1 year premium → lapses, zero benefit.</p><p>After SV acquired → paid-up with reduced benefits.</p><p>Revival: arrears + 9% p.a. interest + health evidence.</p></div>
+  <div class="mag-sec"><h3>⚠️ About Goal Suraksha</h3><div class="mag-warn">Goal Suraksha is a related Bajaj product. But its separate brochure is NOT in our approved sources. <strong>Do NOT generalize GWG features to Goal Suraksha.</strong> If asked, confirm from the Goal Suraksha brochure first.</div></div>
+  <div class="mag-sec"><div class="mag-key"><strong>🔑 Key Takeaway:</strong> Bajaj GWG is versatile. Match variant to need. Always disclose lock-in and surrender implications.</div></div>`;
+  const ft=h('div',{class:'mag-footer'});ft.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));ft.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(2,'2.5');go('level')}},'Done ✓'));d.appendChild(ft);app.appendChild(d);
+};
+
+MOD_CONTENT['2.6']=function(app){
+  const items=[
+    {title:'Axis Max Life SWAG',body:'5 variants: Wealth for Milestones, Regular Wealth, Long Term Wealth, Early Income, <strong>Lifelong Wealth (income till age 99)</strong>.<br><br>Fully guaranteed. Optional PCB (Policy Continuance Benefit): on death, benefits continue to family without further premiums. Variants 1-4.<br><br><strong>Unique:</strong> Lifelong Wealth for retirement income. PCB for family continuity.'},
+    {title:'ICICI Pru GIFT Select',body:'Guaranteed Income + Guaranteed Maturity Benefit. Income starting from first policy month possible.<br><br><strong>Instant Cashback:</strong> Option to receive cashback on policy issuance (unique to GIFT Select).<br><strong>Level or Increasing GI:</strong> Income stays flat or increases every year to protect against inflation.<br><strong>Low Cover Income Booster:</strong> Accept lower death cover for higher guaranteed income.<br><strong>Accumulate income:</strong> Option to accumulate income and withdraw later.<br><br>Surrender: After 1 year. GSV guaranteed (Year 1: 15% → 90% near maturity). SSV NOT guaranteed.'},
+    {title:'ICICI Pru GIFT Pro',body:'Guaranteed Income + MoneyBack Benefit + Death Benefit.<br><br><strong>Level or Increasing GI:</strong> Increasing = 5% simple interest every year.<br><strong>MoneyBack Benefit:</strong> Choose 0% to 100% of total annualized premiums. Choose WHEN to receive it — at maturity or any year during income period. (Unique to GIFT Pro.)<br><strong>Save the Date:</strong> Choose any date (birthday, anniversary) to receive GI annually. (Unique to GIFT Pro.)<br><strong>Low Cover Income Booster:</strong> Lower death cover for higher GI.<br><strong>Convert to lump sum:</strong> At maturity = higher of Maturity SA or TPP. During income period = discounted value of future GI + MoneyBack.<br><br><strong>Death during Income Period:</strong> Claimant continues to receive GI + MoneyBack.<br><strong>Death Benefit factors:</strong> Guaranteed throughout policy term.<br><br><strong>KEY DIFFERENCE FROM GIFT SELECT:</strong><br>GIFT Pro = MoneyBack flexibility + Save the Date<br>GIFT Select = Instant Cashback on issuance'},
+    {title:'ABSLI Nishchit Aayush',body:'Long Term Income or Whole Life Income. Level or Increasing variants.<br><br>Higher Premium Benefit: additional GI rate for higher premium thresholds.'},
+    {title:'⚠️ Don\'t Confuse!',body:'<strong>Lifelong Wealth (to 99)</strong> → AMLI SWAG only<br><strong>PCB</strong> → AMLI SWAG only (V1-4)<br><strong>Low Cover Income Booster</strong> → ICICI GIFT Select AND GIFT Pro<br><strong>MoneyBack Benefit (0-100%)</strong> → ICICI GIFT Pro only<br><strong>Save the Date</strong> → ICICI GIFT Pro only<br><strong>Instant Cashback on issuance</strong> → ICICI GIFT Select only<br><strong>3 Variants (Wealth/Income/Second Income)</strong> → Bajaj GWG only<br><strong>Whole Life Income</strong> → ABSLI Nishchit Aayush only<br><br>Never generalize across products.'},
+  ];
+  rAccordion(app,items,'2.6',2,'MODULE 2.6','📋 Other Non-Par Products','Click each product.',null,null);
+};
+
+// Level 3 key modules
+MOD_CONTENT['3.1']=function(app){
+  const slides=[
+    {tag:'SLIDE 1 OF 5',title:'Why Discovery Comes First',body:'Before you recommend anything, understand the customer.<br><br>Imagine a doctor writing a prescription before asking what\'s wrong. Would you trust them? Same applies to insurance.<br><br>Push a product without understanding → wrong product + lost trust.<br><br><strong>Rule: Discover first. Recommend second.</strong>',hl:null},
+    {tag:'SLIDE 2 OF 5',title:'4 Questions You Must Always Ask',body:'<strong>1. "Tell me about your family."</strong><br>Who depends on them? → Protection need.<br><br><strong>2. "What\'s your income situation?"</strong><br>Stable? Variable? Monthly expenses? → Affordability.<br><br><strong>3. "Any loans or big commitments?"</strong><br>Home loan, car loan? → Liabilities need coverage.<br><br><strong>4. "Do you have any insurance?"</strong><br>Existing cover? → Is protection already partly addressed?',hl:'These 4 questions take 3 minutes. They save you from recommending the wrong product.'},
+    {tag:'SLIDE 3 OF 5',title:'Listening for the Real Need',body:'Customers don\'t always say what they need:<br><br>✦ "Tax bachana hai" → Real need might be savings or protection<br>✦ "Guaranteed plan chahiye" → Savings need, but check protection first<br>✦ "Dost ne bola insurance lo" → Need unclear, ask questions<br>✦ "Bas dekhne aaya hoon" → Curious, don\'t push, ask about family',hl:null},
+    {tag:'SLIDE 4 OF 5',title:'The Suitability Checklist',body:'After asking questions, check these 8 factors:<br><br>1. Age / life stage<br>2. Dependents<br>3. Income<br>4. Liabilities<br>5. Affordability<br>6. Liquidity comfort<br>7. Risk appetite<br>8. Existing coverage<br><br>If missing info, say: "Based on what you\'ve told me, here\'s my suggestion. But I\'d also want to know about [X]."',hl:null},
+    {tag:'SLIDE 5 OF 5',title:'Key Takeaway',body:'Need discovery is not a formality. It\'s the foundation of good selling.<br><br>A customer who feels <strong>heard</strong> will trust you.<br>A customer who feels <strong>pushed</strong> will walk away.',hl:'<strong>🔑 The best salespeople are the best listeners.</strong>'},
+  ];
+  rSlides(app,slides,'3.1',3);
+};
+
+MOD_CONTENT['3.2']=function(app){
+  const d=h('div',{class:'card fade-up'});
+  d.innerHTML=`<div class="mag-hero" style="background:linear-gradient(135deg,#c2410c,#f97316)"><div class="badge">MODULE 3.2</div><h2>Matching Need to Product</h2><p>Protection first? Savings first? How to decide.</p></div>
+  <div class="mag-sec"><h3>The Decision Framework</h3><p><strong>Dependents + liabilities + no insurance?</strong><br>→ Protection first. Term insurance BEFORE savings. Even if they asked for savings.</p><p><strong>Already has adequate protection?</strong><br>→ Now discuss savings. Match to goal: lump sum → wealth variant, income → income variant.</p><p><strong>Budget is tight?</strong><br>→ Term first (low premium, high cover). Remaining budget → savings.</p></div>
+  <div class="mag-sec"><h3>Real Example</h3><p>Rajesh, 38, ₹22L, wife homemaker, 2 kids, ₹55L loan, no insurance. Wants "guaranteed plan."</p><div class="mag-warn"><strong>Wrong:</strong> Show Bajaj GWG or GIFT Select immediately.</div><div class="mag-callout"><strong>Right:</strong> Discover → frame protection gap → recommend term first → then savings with remaining budget → disclose trade-offs for both.</div></div>
+  <div class="mag-sec"><h3>⚠️ Common Mistake: Skipping Protection</h3><p>Some reps skip term insurance and go straight to savings plans. This is wrong. If the customer's protection need is unaddressed and something happens to them, their family suffers.</p><div class="mag-key"><strong>🔑 Rule:</strong> Protection need dominant → protection-led recommendation. Category before product. Need first, always.</div></div>`;
+  const ft=h('div',{class:'mag-footer'});ft.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));ft.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(3,'3.2');go('level')}},'Done ✓'));d.appendChild(ft);app.appendChild(d);
+};
+
+MOD_CONTENT['3.3']=function(app){
+  rChat(app,[
+    `${S.name}, let's practice explaining term insurance simply.`,
+    `<strong>Script that works:</strong><br><br><em>"This plan is simple. You pay a fixed amount every year — say ₹10,000. In return, your family gets ₹1 crore if something happens to you. The purpose is to make sure your family can pay the home loan, school fees, and daily expenses — even without you."</em>`,
+    `Customer will say: <em>"But if nothing happens, I get nothing! That's a waste!"</em><br><br><strong>Handle it:</strong><br><em>"I understand. Nobody likes paying without getting back. But you pay car insurance every year — no refund if no accident. Life insurance stakes are bigger — it's your family's future. If you prefer getting money back, we have Return of Premium option — premium is higher but you get everything back."</em>`,
+    `Notice: We didn't argue. We acknowledged, reframed, and offered a solution.`,
+    `<div class="mag-key" style="margin:0"><strong>🔑 Key Takeaway:</strong> Explain the purpose (family safety), not just mechanics. Handle "waste" objection with empathy, not argument.</div>`,
+  ],'3.3',3);
+};
+
+MOD_CONTENT['3.4']=function(app){
+  rChat(app,[
+    `Now let's practice explaining non-par savings, ${S.name}. This is trickier.`,
+    `<strong>Script:</strong><br><br><em>"This plan helps you save for a big future goal. You pay ₹X every year for Y years. At the end, you get a guaranteed amount — written in your policy on day one. Doesn't depend on stock market or company profits."</em>`,
+    `<strong>The critical disclosure (MUST say this):</strong><br><br><em>"I want to be upfront. This works best if you pay for the full Y years. Stop early → reduced benefits. Take money out early → get back less than you paid, especially in first few years. Are you comfortable committing ₹X for Y years?"</em>`,
+    `Customer asks: <em>"FD se compare mein kitna milega?"</em><br><br><strong>Handle it:</strong><br><em>"I wouldn't compare directly to FD. They're different. FD has no lock-in, no life cover. This has both. The guarantee here is you know exactly what you'll get, regardless of markets."</em>`,
+    `<div class="mag-key" style="margin:0"><strong>🔑 Key Takeaway:</strong> Explain as "guaranteed savings for a future goal." Always disclose lock-in and surrender loss. Never compare to FD.</div>`,
+  ],'3.4',3);
+};
+
+MOD_CONTENT['3.5']=function(app){
+  const items=[
+    {title:'"Premium bahut zyada hai" (Too expensive)',body:'<strong>Customer means:</strong> "Not sure I can afford this."<br><br><strong>Say:</strong> <em>"I understand. What amount would be comfortable? We can work from your budget."</em><br><br>If they truly can\'t afford savings, suggest term instead (high cover, low premium).<br><br><strong>Don\'t:</strong> Dismiss their concern. Don\'t reduce cover without explaining.'},
+    {title:'"FD mein zyada milta hai" (FD is better)',body:'<strong>Customer means:</strong> "Why choose this over something I know?"<br><br><strong>Say:</strong> <em>"FD is great. But two differences: FD has no life cover, and FD rates change. Here, benefit is fixed for full term + family gets death benefit."</em><br><br><strong>Don\'t:</strong> NEVER say "yeh FD jaisa hai." That\'s a compliance violation.'},
+    {title:'"Sochke batata hoon" (Let me think)',body:'<strong>Customer means:</strong> "Interested but not convinced yet."<br><br><strong>Say:</strong> <em>"Absolutely. Can I send a summary? I\'ll follow up on [specific day]."</em><br><br><strong>Don\'t:</strong> "Offer sirf aaj tak hai" — fake urgency is manipulation.'},
+    {title:'"Insurance mein paisa doobta hai" (Waste of money)',body:'<strong>Customer means:</strong> "Bad past experience."<br><br><strong>Say:</strong> <em>"I hear you. Can I ask what happened? What I want to do differently is show you exactly what you\'ll get and won\'t get. No surprises. Then you decide."</em><br><br><strong>Don\'t:</strong> Argue. Acknowledge first, rebuild trust through transparency.'},
+    {title:'"Online sasta milta hai" (Cheaper online)',body:'<strong>Say:</strong> <em>"Sometimes yes. But online, you\'re on your own for choosing, understanding, and claiming. With me, I help match the right product, explain trade-offs, and I\'m here when your family needs to claim."</em><br><br><strong>Don\'t:</strong> Bad-mouth online channels.'},
+    {title:'"Competitor ka plan better hai"',body:'<strong>Say:</strong> <em>"Every plan has its own structure. Let me show how this one works for YOUR situation. What matters is which fits your need, budget, and comfort."</em><br><br><strong>Don\'t:</strong> Bad-mouth competitors. Don\'t claim things about products you haven\'t verified.'},
+  ];
+  rAccordion(app,items,'3.5',3,'MODULE 3.5','🛡️ 6 Common Objections','Click each objection.',null,null);
+};
+
+MOD_CONTENT['3.6']=function(app){
+  const d=h('div',{class:'card fade-up'});
+  d.innerHTML=`<div class="mag-hero" style="background:linear-gradient(135deg,#065f46,#10b981)"><div class="badge">MODULE 3.6</div><h2>Closing Without Pressure</h2><p>Help customers decide, don't push them.</p></div>
+  <div class="mag-sec"><h3>Step 1: Confirm Understanding</h3><p><em>"Let me summarize. This plan gives you [benefit]. You pay ₹X/year for Y years. If you stop early, [what happens]. If something happens to you, family gets [death benefit]. Makes sense? Any questions?"</em></p></div>
+  <div class="mag-sec"><h3>Step 2: Clarify Next Step</h3><p><em>"If you're comfortable, next step is the proposal form. But no rush — if you want to think or discuss with family, that's fine."</em></p></div>
+  <div class="mag-sec"><h3>Step 3: Offer Follow-Up</h3><p><em>"I'll send you a summary. Take your time. I'll check in on [specific day]."</em></p></div>
+  <div class="mag-sec"><h3>⚠️ Bad Close Examples</h3><div class="mag-warn">✦ "Aaj sign karo, warna offer khatam" — fake urgency<br>✦ "Bacchon ke liye itna bhi nahi?" — emotional manipulation<br>✦ Rushing through disclosure<br>✦ Not giving time to think</div></div>
+  <div class="mag-sec"><div class="mag-key"><strong>🔑 Key Takeaway:</strong> Good close = clear, calm, honest. Customer should feel informed, not pressured.</div></div>`;
+  const ft=h('div',{class:'mag-footer'});ft.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));ft.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(3,'3.6');go('level')}},'Done ✓'));d.appendChild(ft);app.appendChild(d);
+};
+
+// Level 4 key modules
+MOD_CONTENT['4.1']=function(app){
+  const slides=[
+    {tag:'GUARDRAIL 1 OF 6',title:'Customer Need Comes First',body:'Start with understanding the customer\'s need state.<br><br>Don\'t begin by forcing a product category. First identify: is the need protection, savings, growth, income, or tax?<br><br><strong>Your first job is to listen and understand.</strong>',hl:null},
+    {tag:'GUARDRAIL 2 OF 6',title:'Suitability Matters',body:'Consider: age, dependents, income, liabilities, affordability, liquidity comfort, risk appetite, time horizon, existing coverage.<br><br>If suitability data is incomplete, <strong>qualify your recommendation</strong>, don\'t overcommit.',hl:null},
+    {tag:'GUARDRAIL 3 OF 6',title:'Clear Disclosure',body:'Explain: premium commitment, lock-in, surrender implications, guaranteed vs non-guaranteed.<br><br>Disclosure is not a burden — it\'s how you build trust.',hl:null},
+    {tag:'GUARDRAIL 4 OF 6',title:'Don\'t Mis-Sell Through Simplification',body:'Don\'t say "just like an FD."<br>Don\'t hide trade-offs.<br>Don\'t present projection as certainty.<br>Don\'t say "best product" without stating the basis.',hl:null},
+    {tag:'GUARDRAIL 5 OF 6',title:'Recommendation Hierarchy',body:'Protection need → protection-led recommendation<br>Savings need → structured savings<br>Growth need → market-linked<br>Income need → income-oriented<br><br><strong>Category follows need. Always.</strong>',hl:null},
+    {tag:'GUARDRAIL 6 OF 6',title:'Always Act in Customer Interest',body:'When multiple products could fit a customer, recommend the one that best matches their specific need, time horizon, and comfort level.<br><br>Never let any internal factor override what is genuinely best for the customer.<br><br><strong>If in doubt, choose the product that solves the customer\'s problem most directly.</strong>',hl:'<strong>🔑 This is the most important guardrail.</strong> Customer interest always comes first.'},
+  ];
+  rSlides(app,slides,'4.1',4);
+};
+
+MOD_CONTENT['4.2']=function(app){
+  const d=h('div',{class:'card fade-up'});
+  d.innerHTML=`<div class="mag-hero" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)"><div class="badge">MODULE 4.2</div><h2>Mandatory Disclosures — Term</h2><p>What MUST be said before closing a term sale.</p></div>
+  <div class="mag-sec"><h3>Disclosure Checklist</h3><div style="padding:12px;background:var(--light);border-radius:8px;font-size:14px;line-height:2">☐ No maturity benefit in pure term (unless ROP selected)<br>☐ Suicide exclusion — first 12 months from start/revival<br>☐ Cover ceases if premiums not paid (no paid-up in pure term)<br>☐ Rider-specific exclusions (accidental death exclusions vary by insurer)<br>☐ Terminal illness benefit = acceleration of death benefit, not additional<br>☐ Payout option (lumpsum/income) chosen at inception, can't change</div></div>
+  <div class="mag-sec"><h3>Per-Insurer Specifics</h3><p><strong>ABSLI:</strong> Options 1&2 have no surrender value at all. Suicide = higher of unexpired risk premium or TPP.</p><p><strong>Bajaj eTouch:</strong> Suicide = higher of 80% TPP or termination value. TI for SA>2Cr = partial acceleration.</p><p><strong>AMLI SSP:</strong> 90-day POS waiting period. Suicide = higher of SV or TPP+loadings.</p></div>
+  <div class="mag-sec"><div class="mag-key"><strong>🔑 Key Takeaway:</strong> These aren't optional. Every item on this checklist must be communicated before the customer signs.</div></div>`;
+  const ft=h('div',{class:'mag-footer'});ft.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));ft.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(4,'4.2');go('level')}},'Done ✓'));d.appendChild(ft);app.appendChild(d);
+};
+
+MOD_CONTENT['4.3']=function(app){
+  const d=h('div',{class:'card fade-up'});
+  d.innerHTML=`<div class="mag-hero" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)"><div class="badge">MODULE 4.3</div><h2>Mandatory Disclosures — Non-Par</h2><p>What MUST be said before closing a savings plan sale.</p></div>
+  <div class="mag-sec"><h3>Disclosure Checklist</h3><div style="padding:12px;background:var(--light);border-radius:8px;font-size:14px;line-height:2">☐ Full PPT must be completed for full guaranteed benefits<br>☐ Lapse risk: <1 year premium paid → lapses, no benefit<br>☐ Surrender loss: early years = less than premiums paid<br>☐ GSV factors guaranteed, SSV factors NOT guaranteed<br>☐ Not like an FD: lock-in, commitment, surrender penalty<br>☐ Benefits shown in illustration = subject to all premiums being paid<br>☐ Paid-up = reduced benefits, not full benefits</div></div>
+  <div class="mag-sec"><h3>The Key Question</h3><div class="mag-callout"><em>"Are you confident you can pay ₹X every year for the next Y years? If there's any doubt, we should look at a different option."</em></div></div>
+  <div class="mag-sec"><div class="mag-key"><strong>🔑 Key Takeaway:</strong> The customer must understand what happens if they can't complete the full premium term. This is non-negotiable.</div></div>`;
+  const ft=h('div',{class:'mag-footer'});ft.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));ft.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(4,'4.3');go('level')}},'Done ✓'));d.appendChild(ft);app.appendChild(d);
+};
+
+MOD_CONTENT['4.4']=function(app){
+  const items=[
+    {title:'Trap 1: "Yeh FD jaisa hai"',body:'<strong>Why it\'s wrong:</strong> Insurance has lock-in, surrender penalty, premium commitment. FDs don\'t.<br><br><strong>Say instead:</strong> "Both give guaranteed returns, but they work differently. Let me explain the key differences."'},
+    {title:'Trap 2: Fake Guarantees',body:'<strong>Why it\'s wrong:</strong> Saying "guaranteed 7% return" or "you WILL get ₹X" when showing projections, not guarantees.<br><br><strong>Say instead:</strong> "The guaranteed maturity benefit is ₹X. Let me show you from the official illustration."'},
+    {title:'Trap 3: Hiding Surrender Loss',body:'<strong>Why it\'s wrong:</strong> Customer doesn\'t know they\'ll lose money if they exit early. Finds out later → complaint.<br><br><strong>Say instead:</strong> "If you surrender in early years, you\'ll get back less than you paid. This plan works best with full commitment."'},
+    {title:'Trap 4: Projection as Certainty',body:'<strong>Why it\'s wrong:</strong> Showing 8% projected illustration as if it\'s guaranteed.<br><br><strong>Say instead:</strong> "This is a projection at 8%. The actual could be different. The guaranteed amount is ₹X."'},
+    {title:'Trap 5: "Best Product" Without Basis',body:'<strong>Why it\'s wrong:</strong> "Best" according to what? Features? Customer fit? Without stating the basis, it\'s a hollow claim.<br><br><strong>Say instead:</strong> "Based on your need for [X], this product fits because [specific reason]."'},
+    {title:'Trap 6: Fear-Only Selling',body:'<strong>Why it\'s wrong:</strong> "Agar aapko kuch ho gaya toh bacchon ka kya hoga?" without suitability context is manipulation.<br><br><strong>Say instead:</strong> Discuss the protection need factually. "Your family depends on your income. Let me show you how to protect that."'},
+  ];
+  rAccordion(app,items,'4.4',4,'MODULE 4.4','⚠️ Mis-Selling Traps','Click each trap to learn.',null,null);
+};
+
+MOD_CONTENT['4.5']=function(app){
+  rChat(app,[
+    `${S.name}, this is simple but critical. There are things you should NEVER answer from memory.`,
+    `<strong>Always check the official literature for:</strong><br><br>✦ Exact premium for a customer\'s age/SA/term<br>✦ Exact maturity benefit or income payout amounts<br>✦ Exact surrender value factors (GSV/SSV tables)<br>✦ Rider availability, cost, and exclusion details<br>✦ Specific eligibility criteria (min/max age, min SA)<br>✦ Tax treatment specifics`,
+    `<strong>How to say "I don\'t know" professionally:</strong><br><br><em>"Great question. I want to give you the exact number, not an approximation. Let me pull it up from the product document — I\'ll have it for you in a moment."</em><br><br>Or: <em>"Let me confirm this from the policy wording and get back to you. I don\'t want to give you wrong information."</em>`,
+    `Customers actually <strong>respect</strong> this. It shows you\'re honest and thorough. What they DON\'T respect is finding out later that you guessed wrong.`,
+    `<div class="mag-key" style="margin:0"><strong>🔑 Key Takeaway:</strong> Checking is a strength, not a weakness. "Let me confirm" is always better than guessing wrong.</div>`,
+  ],'4.5',4);
+};
+
+// ═══ REUSABLE RENDERERS ═══
+
+function rSlides(app,slides,modId,lvl){
+  const d=h('div',{class:'fade-up'});
+  const s=slides[S.slideIdx];
+  const card=h('div',{class:'slide-card'});
+  card.innerHTML=`<div class="slide-tag">${s.tag}</div><div style="font-size:18px;font-weight:700;color:var(--dark);margin-bottom:12px">${s.title}</div><div class="slide-body">${s.body}</div>${s.hl?`<div class="mag-callout">${s.hl}</div>`:''}`;
+  d.appendChild(card);
+  const nav=h('div',{class:'slide-nav'});
+  nav.appendChild(h('button',{class:'btn btn-outline btn-sm',style:{opacity:S.slideIdx===0?'0.3':'1'},onClick:()=>{if(S.slideIdx>0){S.slideIdx--;render()}}},'← Prev'));
+  nav.appendChild(h('span',{style:{fontSize:'13px',color:'var(--muted)'}},`${S.slideIdx+1} / ${slides.length}`));
+  if(S.slideIdx<slides.length-1)nav.appendChild(h('button',{class:'btn btn-red btn-sm',onClick:()=>{S.slideIdx++;render()}},'Next →'));
+  else nav.appendChild(h('button',{class:'btn btn-maroon btn-sm',onClick:()=>{markDone(lvl,modId);go('level')}},'Done ✓'));
+  d.appendChild(nav);
+  const dots=h('div',{class:'slide-dots'});slides.forEach((_,i)=>dots.appendChild(h('span',{class:i===S.slideIdx?'a':''})));d.appendChild(dots);
+  d.appendChild(h('div',{style:{textAlign:'center',marginTop:'10px'}},[h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back')]));
+  app.appendChild(d);
+}
+
+function rAccordion(app,items,modId,lvl,badge,title,subtitle,note,keyTakeaway){
+  const d=h('div',{class:'fade-up'});
+  const hdr=h('div',{style:{textAlign:'center',marginBottom:'14px'}});
+  hdr.appendChild(h('div',{style:{display:'inline-block',fontSize:'10px',fontWeight:'700',letterSpacing:'1.5px',color:'var(--red)',background:'var(--light-red)',padding:'3px 12px',borderRadius:'4px',textTransform:'uppercase'}},badge));
+  hdr.appendChild(h('h2',{style:{fontSize:'19px',fontWeight:'700',color:'var(--maroon)',marginTop:'6px'}},title));
+  if(subtitle)hdr.appendChild(h('p',{style:{fontSize:'12px',color:'var(--muted)',marginTop:'3px'}},subtitle));
+  d.appendChild(hdr);
+  items.forEach((item,i)=>{
+    const acc=h('div',{class:'acc-item'});
+    const isOpen=S.accOpen===modId+'_'+i;
+    const head=h('div',{class:'acc-head'});
+    head.addEventListener('click',()=>{S.accOpen=isOpen?null:modId+'_'+i;render()});
+    head.innerHTML=`<span><span class="acc-num" style="background:var(--light-red);color:var(--red)">${i+1}</span> ${item.title}</span><span style="color:var(--muted);font-size:14px">${isOpen?'▼':'▶'}</span>`;
+    acc.appendChild(head);
+    if(isOpen){const body=h('div',{style:{padding:'4px 15px 14px',fontSize:'14px',color:'var(--body)',lineHeight:'1.8'}});body.innerHTML=item.body;acc.appendChild(body);}
+    d.appendChild(acc);
+  });
+  if(note){const n=h('div',{style:{marginTop:'12px',padding:'12px 14px',background:'var(--light)',borderRadius:'10px',fontSize:'13px',color:'var(--body)'}});n.innerHTML=note;d.appendChild(n);}
+  if(keyTakeaway){const k=h('div',{class:'mag-key',style:{marginTop:'10px'}});k.innerHTML=keyTakeaway;d.appendChild(k);}
+  const btns=h('div',{style:{display:'flex',justifyContent:'space-between',marginTop:'14px'}});
+  btns.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));
+  btns.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(lvl,modId);go('level')}},'Done ✓'));
+  d.appendChild(btns);app.appendChild(d);
+}
+
+function rChat(app,messages,modId,lvl){
+  const d=h('div',{class:'fade-up'});
+  const hdr=h('div',{style:{textAlign:'center',marginBottom:'14px'}});
+  hdr.appendChild(h('div',{style:{display:'inline-block',fontSize:'10px',fontWeight:'700',letterSpacing:'1.5px',color:'var(--red)',background:'var(--light-red)',padding:'3px 12px',borderRadius:'4px',textTransform:'uppercase'}},'MODULE '+modId));
+  const mod=MODULES[lvl].find(m=>m.id===modId);
+  hdr.appendChild(h('h2',{style:{fontSize:'19px',fontWeight:'700',color:'var(--maroon)',marginTop:'6px'}},mod?mod.icon+' '+mod.title:''));
+  d.appendChild(hdr);
+  messages.forEach(msg=>{
+    const bub=h('div',{class:'chat-bub'});
+    bub.innerHTML=`<div class="chat-nm">🎓 Champ Tejani</div>${msg}`;
+    d.appendChild(bub);
+  });
+  const btns=h('div',{style:{display:'flex',justifyContent:'space-between',marginTop:'14px'}});
+  btns.appendChild(h('button',{class:'btn btn-ghost',onClick:()=>go('level')},'← Back'));
+  btns.appendChild(h('button',{class:'btn btn-red',onClick:()=>{markDone(lvl,modId);go('level')}},'Done ✓'));
+  d.appendChild(btns);app.appendChild(d);
+}
+
+// ═══ QUIZ RENDERER ═══
+function rQuiz(app){
+  const lvl=S.lvl;const qs=activeQuiz;
+  if(S.quizIdx>=qs.length){
+    // Calculate and save score
+    const correct=S.quizAns.filter(Boolean).length;
+    S['l'+lvl+'_score']=correct;save();
+    const passed=correct>=BELTS[lvl-1].passMark;
+    if(passed&&!S.showCeleb){S.showCeleb=true;go('celebrate');return;}
+    go('result');return;
+  }
+  const q=qs[S.quizIdx];
+  const d=h('div',{class:'fade-up'});
+  const b=BELTS[lvl-1];
+  d.appendChild(h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'10px'}},`<span style="font-size:11px;font-weight:700;letter-spacing:1px;color:${b.color};text-transform:uppercase;background:${b.color}15;padding:3px 10px;border-radius:4px">Level ${lvl} Quiz</span><span style="font-size:12px;color:var(--muted)">Q${S.quizIdx+1}/${qs.length}</span>`));
+  const pb=h('div',{class:'pbar',style:{marginBottom:'16px'}});pb.appendChild(h('div',{class:'pfill',style:{width:(S.quizIdx/qs.length*100)+'%'}}));d.appendChild(pb);
+  d.appendChild(h('div',{style:{fontSize:'15px',fontWeight:'600',lineHeight:'1.7',color:'var(--dark)',marginBottom:'16px'}},q.q));
+  q.opts.forEach((opt,i)=>{
+    let cls='quiz-opt';
+    if(S.quizShow){if(i===q.c)cls+=' ok';else if(i===S.quizSel&&i!==q.c)cls+=' bad';}
+    else if(i===S.quizSel)cls+=' sel';
+    const el=h('div',{class:cls,onClick:()=>{if(!S.quizShow){S.quizSel=i;render()}}},`<strong>${'ABCD'[i]}.</strong> ${opt}`);
+    d.appendChild(el);
+  });
+  if(S.quizSel!==null&&!S.quizShow)d.appendChild(h('button',{class:'btn btn-red btn-full',style:{marginTop:'12px'},onClick:()=>{S.quizShow=true;S.quizAns.push(S.quizSel===q.c);render()}},'Check Answer'));
+  if(S.quizShow){
+    const ok=S.quizSel===q.c;
+    const fb=h('div',{class:'quiz-fb',style:{background:ok?'var(--light-green)':'var(--light-red)',color:ok?'var(--green)':'var(--maroon)'}});
+    fb.innerHTML=`<strong>${ok?'✅ Correct!':'❌ Answer: '+'ABCD'[q.c]}</strong><div style="margin-top:5px;color:var(--body)">${q.ex}</div>`;
+    d.appendChild(fb);
+    d.appendChild(h('button',{class:'btn btn-maroon btn-full',style:{marginTop:'12px'},onClick:()=>{S.quizIdx++;S.quizSel=null;S.quizShow=false;render()}},S.quizIdx<qs.length-1?'Next Question →':'See Results'));
+  }
+  app.appendChild(d);
+}
+
+// ═══ CELEBRATION ═══
+function rCelebrate(app){
+  const lvl=S.lvl;const b=BELTS[lvl-1];
+  const d=h('div',{class:'celebration fade-up'});
+  d.innerHTML=`
+    <div style="font-size:48px;margin-bottom:12px">🎉</div>
+    <div class="belt-big" style="background:${b.bg}">${b.label}</div>
+    <div style="font-size:22px;font-weight:800;color:var(--dark);margin-top:8px">Congratulations, ${S.name}!</div>
+    <div style="font-size:16px;color:${b.color};font-weight:700;margin-top:8px">You are now a ${b.moniker}</div>
+    <div style="font-size:14px;color:var(--muted);margin-top:12px;max-width:400px;margin-left:auto;margin-right:auto">You've passed Level ${lvl}: ${b.level}. ${lvl<4?'Level '+(lvl+1)+' is now unlocked!':'You\'ve completed all training levels!'}</div>
+    <button class="btn btn-red" style="margin-top:24px;padding:12px 48px;font-size:16px" onclick="S.showCeleb=false;go('result')">See Detailed Results →</button>
+  `;
+  app.appendChild(d);
+}
+
+// ═══ RESULT ═══
+function rResult(app){
+  const lvl=S.lvl;const b=BELTS[lvl-1];const qs=activeQuiz;
+  const correct=S['l'+lvl+'_score']||0;const total=qs.length;const pct=Math.round(correct/total*100);
+  const passed=correct>=b.passMark;const bench=BENCHMARKS[lvl];
+  // Topic analysis
+  const topics={};qs.forEach((q,i)=>{if(!topics[q.t])topics[q.t]={ok:0,tot:0};topics[q.t].tot++;if(S.quizAns[i])topics[q.t].ok++});
+  const weak=[],strong=[];
+  Object.entries(topics).forEach(([t,s])=>{const mod=MODULES[lvl].find(m=>m.id===t);const nm=mod?mod.title:t;if(s.ok<s.tot)weak.push(nm);else strong.push(nm)});
+
+  const d=h('div',{class:'fade-up'});
+  const hero=h('div',{class:'result-hero',style:{background:b.bg}});
+  hero.innerHTML=`<div style="font-size:42px;margin-bottom:6px">${passed?'🏆':correct>=4?'📈':'📚'}</div><div style="font-size:42px;font-weight:800">${correct}/${total}</div><div style="font-size:14px;opacity:0.9;margin-top:3px">${pct}% — ${passed?'PASSED!':'Not yet. Keep going!'}</div><div style="font-size:12px;opacity:0.7;margin-top:6px">${S.name}'s Level ${lvl} Result</div>`;
+  d.appendChild(hero);
+
+  const bench_sec=h('div',{class:'result-sec'});
+  bench_sec.innerHTML=`<h3>📈 How You Compare</h3><div style="font-size:14px;color:var(--body);line-height:1.7">You scored <strong>${correct}/${total}</strong>. Average: <strong>${bench}/${total}</strong>. You're <strong>${correct>bench?'above':correct<bench?'below':'at'} average</strong>.</div>`;
+  d.appendChild(bench_sec);
+
+  if(strong.length){const s=h('div',{class:'result-sec'});s.innerHTML=`<h3>💪 Strong Areas</h3><div style="font-size:14px;color:var(--green);line-height:1.7">${strong.map(t=>'✅ '+t).join('<br>')}</div>`;d.appendChild(s);}
+  if(weak.length){const w=h('div',{class:'result-sec'});w.innerHTML=`<h3>⚠️ Needs Review</h3><div style="font-size:14px;color:var(--maroon);line-height:1.7">${weak.map(t=>'📚 '+t).join('<br>')}</div>`;d.appendChild(w);}
+
+  const tip=h('div',{class:'result-sec'});
+  if(passed){
+    tip.innerHTML=`<h3>💡 Next Step</h3><div style="font-size:14px;color:var(--body);line-height:1.7">${S.name}, you've earned your <strong>${b.label}</strong>! ${lvl<4?'Level '+(lvl+1)+' is now unlocked. Keep going!':'You\'ve completed all 4 training levels. Amazing work!'}</div>`;
+  }else{
+    tip.innerHTML=`<h3>💡 Coach's Advice</h3><div style="font-size:14px;color:var(--body);line-height:1.7">${S.name}, you're close! Review: <strong>${weak[0]||'the topics you missed'}</strong>. Then retake. You need ${b.passMark}/${total} to pass.</div>`;
+  }
+  d.appendChild(tip);
+
+  const btns=h('div',{style:{display:'flex',gap:'8px',marginTop:'14px'}});
+  btns.appendChild(h('button',{class:'btn btn-outline',style:{flex:'1'},onClick:()=>go('level')},'← Modules'));
+  btns.appendChild(h('button',{class:'btn btn-red',style:{flex:'1'},onClick:()=>goQuiz(lvl)},'🔄 Retake'));
+  if(passed)btns.appendChild(h('button',{class:'btn btn-maroon',style:{flex:'1'},onClick:()=>go('journey')},'Journey →'));
+  d.appendChild(btns);
+  app.appendChild(d);
+}
+
+// ═══ MODE SELECT ═══
+
+function rModeSelect(app){
+  const d=h('div',{class:'fade-up'});
+  d.appendChild(h('div',{style:{textAlign:'center',padding:'16px 0 8px'}},`<div style="font-size:13px;font-weight:700;letter-spacing:2px;color:var(--maroon)">CHAMP TEJANI</div><div style="font-size:20px;font-weight:800;color:var(--dark);margin-top:4px">Hi, ${S.name}!</div><div style="font-size:13px;color:var(--muted);margin-top:4px">What would you like to do?</div>`));
+  d.appendChild(h('div',{style:{height:'16px'}}));
+
+  const grid=h('div',{class:'mode-grid'});
+  // Learning
+  const c1=h('div',{class:'mode-card',onClick:()=>go('journey')});
+  c1.innerHTML='<div class="mode-icon">📚</div><div class="mode-title">Learning</div><div class="mode-desc">Train on products, selling skills & compliance. Earn belts.</div>';
+  grid.appendChild(c1);
+  // Pre-Prep
+  const c2=h('div',{class:'mode-card',onClick:()=>{ppMessages=[];ppBrief=null;ppCustomer='';go('preprep')}});
+  c2.innerHTML='<div class="mode-icon">📋</div><div class="mode-title">Pre-Prep</div><div class="mode-desc">Prepare for a customer meeting. Get a structured brief.</div>';
+  grid.appendChild(c2);
+  // Expert
+  const c3=h('div',{class:'mode-card disabled'});
+  c3.innerHTML='<div class="mode-icon">🎯</div><div class="mode-title">Expert Mode</div><div class="mode-desc">Live call support. Coming soon.</div>';
+  grid.appendChild(c3);
+  // Quick Chat
+  const c4=h('div',{class:'mode-card',onClick:()=>go('chat')});
+  c4.innerHTML='<div class="mode-icon">💬</div><div class="mode-title">Quick Chat</div><div class="mode-desc">Ask anything about products, pitches, objections.</div>';
+  grid.appendChild(c4);
+  d.appendChild(grid);
+
+  // Recent Briefs
+  const briefs=ppGetBriefs();
+  if(briefs.length>0){
+    d.appendChild(h('div',{style:{height:'20px'}}));
+    d.appendChild(h('div',{style:{fontSize:'13px',fontWeight:'700',color:'var(--maroon)',marginBottom:'8px'}},'📋 Recent Briefs'));
+    briefs.forEach((b,i)=>{
+      const ago=getTimeAgo(b.date);
+      const item=h('div',{class:'brief-list-item',onClick:()=>{ppLoadBrief(i);go('prepbrief')}});
+      item.innerHTML=`<span class="bli-name">${escH(b.name)}</span><span class="bli-date">${ago}</span>`;
+      d.appendChild(item);
+    });
+  }
+
+  d.appendChild(h('div',{style:{height:'16px'}}));
+  const btm=h('div',{style:{display:'flex',justifyContent:'center',gap:'12px',paddingBottom:'20px'}});
+  btm.appendChild(h('button',{class:'btn btn-ghost',style:{fontSize:'12px'},onClick:()=>{const oldName=S.name;S.name='';S.screen='welcome';lsRm('ct_last_name');lsRm('ct_onboarded_'+oldName.toLowerCase().replace(/\s+/g,'_'));render()}},'👤 Switch User'));
+  d.appendChild(btm);
+  app.appendChild(d);
+}
+
+function getTimeAgo(dateStr){
+  try{const d=new Date(dateStr);const now=new Date();const diff=Math.floor((now-d)/(1000*60*60));
+  if(diff<1)return 'just now';if(diff<24)return diff+'h ago';const days=Math.floor(diff/24);
+  if(days===1)return 'yesterday';if(days<7)return days+'d ago';return d.toLocaleDateString();}catch{return '';}
+}
+
+// ═══ PRE-PREP MODE ═══
+
+function getPrepSystemPrompt(){
+return `You are Champ Tejani in PRE-PREP mode — a senior sales strategist helping a corporate agency rep prepare for a customer meeting.
+
+PERSONALITY:
+- Focused, strategic, action-oriented
+- Match the rep's language — Hindi-English if they use it, English if formal
+- Every output must be USABLE in the meeting
+- Think: "Rep has 30 min before meeting — what do they need?"
+
+User's name: ${S.name}.
+
+INTAKE PHASE:
+You are collecting customer profile information. Ask ONE question at a time. Be conversational, not robotic.
+Questions to ask (in natural order):
+1. Customer name and age
+2. Occupation and approximate income
+3. Family — married? Kids? Dependents?
+4. Any loans? (home loan, car loan, other)
+5. Existing insurance?
+6. What is the meeting about? What did the customer ask for?
+7. Budget indication?
+
+After each answer, acknowledge briefly and ask the next question.
+If the rep says "generate", "bas", "enough", "ready", or similar — stop asking and generate the brief.
+If 4+ questions are answered, you may also offer: "I have enough to generate a brief. Shall I proceed or do you want to add more?"
+
+BRIEF GENERATION:
+When ready, output the brief in this EXACT format with these exact markers:
+
+===BRIEF_START===
+🔍 CUSTOMER SNAPSHOT
+[2-3 line summary]
+
+📊 NEED ASSESSMENT
+1. [Primary need] — [why]
+2. [Secondary need] — [why]
+
+✅ RECOMMENDED APPROACH
+Category: [Term / Non-Par / Both]
+Products:
+- [Product 1 (Insurer)] — [why it fits]
+- [Product 2 (Insurer)] — [alternative]
+
+🗣️ TALKING POINTS
+✅ "[Exact phrase customized for this customer]"
+✅ "[Another phrase]"
+✅ "[Another phrase]"
+
+🛡️ OBJECTIONS TO EXPECT
+1. "[What customer might say]"
+   → "[How to respond]"
+2. "[Another objection]"
+   → "[How to respond]"
+
+⚠️ MUST DISCLOSE
+☐ [Disclosure item]
+☐ [Disclosure item]
+☐ [Disclosure item]
+
+❓ GAPS TO FILL
+- [Info to gather in the meeting]
+- [Info to gather]
+
+❌ DO NOT SAY
+✗ [What to avoid]
+✗ [What to avoid]
+===BRIEF_END===
+
+FOLLOW-UP PHASE:
+After generating the brief, the rep may ask follow-up questions about this specific customer. Answer in context of the customer profile. Use the adaptive output formats (Fact/So What/Do This, etc.) as appropriate.
+
+RULES:
+1. You HAVE comprehensive product knowledge. Use it confidently.
+2. Never mention revenue, commission, or business value.
+3. Never recommend without customer context — that's why you're collecting it.
+4. Always include MUST DISCLOSE and DO NOT SAY sections.
+5. Flag protection gaps even if rep says customer wants savings only.
+6. Max 3 products in recommendation. Explain trade-offs.
+7. Keep brief readable in 5 minutes.
+
+` + getProductKnowledge();
+}
+
+// ═══ SHARED PRODUCT KNOWLEDGE ═══
+function getProductKnowledge(){
+return `
+═══ PRODUCT KNOWLEDGE (verified from brochures & policy wordings) ═══
+
+TERM PLANS:
+
+1. ABSLI Super Term (109N153V02):
+3 Options: (1)Level Cover, (2)Increasing 5%/yr cap 200%, (3)Level+ROP.
+Death Benefit: Higher of 11xAP / 105%TPP / Sum Assured on Death.
+Payout: Lumpsum, Monthly Income, or Both.
+Maturity: Opt1&2=none. Opt3=100% TPP.
+Early Exit Value: Opt1&2 ONLY. Age 60-75, after 30yr, maturity age≥70. 100% premiums back. Not in last 5yr.
+Cover Continuance: Opt1&2 ONLY. Defer premium 12mo. After 5yr. Max 3 times (5yr gap between each).
+Life Stage Protection: Opt1&3 ONLY. Marriage 50%(max ₹50L), Child 25%(max ₹25L per child, first 2), Home Loan 50%(max ₹50L). No medical. Age≤50. Within 1yr of event.
+Instant Payment: ₹1L-₹2L within 1 working day on claim intimation.
+Change PPT: Regular to Limited Pay option available.
+ACI Benefit: Optional. Accelerated Critical Illness (covers 64 conditions). Not additional — reduces SA.
+WOP on ATPD: Inbuilt for all policies.
+Surrender: Opt1&2=no SV (only Early Exit or Unexpired Risk Premium Value). Opt3=SV after 1yr premium.
+Suicide: 12 months from commencement or revival.
+
+2. Axis Max Life SSP (104N118V12):
+Pure risk default; ROP variant available.
+Death Benefit: Higher of 10xAP / 105%TPP / absolute SA.
+Joint Life option. Premium Break (PT>30, PPT>21). Coverage to age 85.
+Early Exit Value (non-ROP only): 70% x (TPP x unexpired/total term). Limited Pay only, after PPT complete. Regular Pay=no exit.
+Special Exit Value (non-ROP only): 100% premiums back at age 65 or 25th/30th policy yr (PT≥40yr).
+Voluntary SA Top-Up. POS: 90-day waiting (waived for accident).
+ROP variant: GSV after 2yr, SSV after 1yr. RPU if premiums stop after SV acquired.
+
+3. Bajaj eTouch II (116N198V07):
+3 Variants: Life Shield, Life Shield Plus (+ADB+WOP on ATPD/TI), Life Shield ROP.
+Death Benefit: Per variant, payout as lumpsum or monthly income (5/10/20/30/40yr) or combination.
+TI: SA≤₹2Cr = full SA paid, policy ends. SA>₹2Cr = ₹2Cr paid + balance cover continues, premiums waived.
+Early Exit Value: Life Shield & Life Shield Plus ONLY. After 25yr, age 60+, not last 5yr, no prior claims, Life Stage Upgrade NOT availed. 100% premiums + extra premium back.
+Premium Holiday: Skip 1, 2, or 3 years during PPT.
+Auto Cover Continuance: Defer premium up to 12 months.
+Life Stage Upgrade: Before age 45. Marriage/child/loan. Capped 100% of original SA. Cannot be combined with Early Exit.
+Maturity (ROP only): TPP as lumpsum OR 5 yearly installments with 20% increase each.
+Surrender (ROP): After 1yr, higher of GSV/SSV, capped 100% TPP.
+Termination Value (Life Shield/Plus): Post-PPT only, factor x TPP. Not guaranteed. Not less than Early Exit Value.
+Suicide: 12mo, higher of 80% TPP or termination/surrender value.
+Loan: Available (ROP variant, post SV acquired).
+
+4. ICICI Pru iProtect Smart Plus:
+3 Variants: Life (pure term), Life Plus (+ADB throughout policy term), Life Rebalancing (+ADB first 10yr, SA rebalances).
+Death Benefit (RP/LP): Higher of 7xAP / 105%TPP / SA on Death.
+Death Benefit (Single Pay): Higher of 125% single premium / SA.
+4 Payout Options: Lump Sum, Income (monthly 10yr, sum=100% DB), Lump Sum+Income, Increasing Income (monthly 10yr, sum=145% DB).
+Insta Payment: ₹3L within 1 working day (SA≥₹1Cr, after 3 policy years from commencement/revival).
+Premium Break: After 5 full years. Skip 1 year. Cover continues. Deferred amount deducted from any claims during break.
+Smart Exit Benefit: Premiums back under specific conditions.
+Life Stage Protection (Regular Pay ONLY): Marriage 50%, 1st child 25%, 2nd child 25%, Home Loan 100%. Within 6 months of event. AD benefit SA unchanged even after exercise.
+Change PPT: Regular to Limited after 3 full years.
+15% discount for women on life cover. Special rates for non-tobacco.
+POS: 90-day waiting for death benefit (waived for accident). No TI benefit for POS.
+TI: Accelerates death benefit (not additional). 2 independent medical practitioners needed.
+No maturity benefit. No survival benefit.
+
+NON-PAR SAVINGS:
+
+5. Bajaj GWG (116N200V09):
+V1 Wealth Creation (lump maturity + Guaranteed Additions).
+V2 Assured Income (income installments + ROP, income continues to claimant after death of LA).
+V3 Second Income (survival benefit during PT; with/without ROP).
+GA/IB fixed at inception. GSV factors guaranteed. SSV factors NOT guaranteed (reviewed annually).
+Lapse: <1yr premium = lapses, zero value. After SV acquired = auto paid-up.
+Revival: 9% p.a. compounding half-yearly + health evidence.
+Loan: Up to 80% of SV. Rate 9% p.a. (benchmarked to G-Sec + 2%).
+
+6. Bajaj Goal Suraksha:
+Non-par savings plan. SEPARATE from GWG — different product structure.
+Surrender: After 1yr (SSV), after 2yr (GSV). GSV = GSV1 factor x TPP + GSV2 factor x GA.
+Loan: Up to 80% of SV at 9% p.a.
+Do NOT generalize GWG variants/features to Goal Suraksha.
+
+7. AMLI SWAG (104N124V16):
+5 Variants: V1 Wealth for Milestones, V2 Regular Wealth, V3 Long Term Wealth, V4 Early Income, V5 Lifelong Wealth (income to age 99).
+All benefits fully guaranteed.
+PCB (V1-4): Policy Continuance Benefit — on death, benefits continue to nominee. No further premiums needed.
+GSV factors: 0% yr1, 30% yr2, 35% yr3, 50% yr4-7, graduating to 90% in last 2 years.
+SSV: After completion of 1yr with 1 full year premium paid.
+Single Pay / Regular Pay / Limited Pay available.
+
+8. ICICI GIFT Select (105N223V05):
+Guaranteed Income + Guaranteed Maturity Benefit.
+Instant Cashback: Option to receive cashback on policy issuance (UNIQUE to GIFT Select).
+Level or Increasing GI (increases every year, protects against inflation).
+Low Cover Income Booster: Lower death cover for higher guaranteed income.
+Accumulate income: Option to accumulate and withdraw later.
+GSV factors guaranteed (Year 1: 15%, graduating to ~90% near maturity). SSV factors NOT guaranteed.
+Income can start from first policy month.
+
+9. ICICI Pru GIFT Pro (105N201V06):
+Guaranteed Income + MoneyBack Benefit + Death Benefit.
+Level or Increasing GI (Increasing = 5% simple interest every year).
+MoneyBack Benefit: Choose 0% to 100% of total annualized premiums. Choose WHEN (at maturity or any year during income period).
+Save the Date: Choose any specific date (birthday, anniversary) to receive annual GI. UNIQUE to GIFT Pro.
+Low Cover Income Booster: Lower death cover for higher GI.
+Lump Sum Conversion: At maturity = higher of Maturity SA or TPP. During income period = discounted value of future GI + MoneyBack.
+Death during Income Period: Claimant continues to receive GI + MoneyBack (if not already paid).
+Death Benefit factors: Guaranteed throughout policy term.
+KEY DIFFERENCE vs GIFT Select: Pro = MoneyBack flexibility (0-100%, choose timing) + Save the Date. Select = Instant Cashback on issuance.
+
+10. ABSLI Nishchit Aayush (109N170V14):
+2 Benefit Options: Long Term Income (maturity age 85) or Whole Life Income (maturity age 100).
+5 Income Variants: Level with Lumpsum, Level with Enhanced Lumpsum, Increasing (5% SI every 5yr) with Lumpsum, Level with ROP, Income Only.
+Death Benefit: Higher of (SA on Death, Surrender Benefit). SA on Death = higher of (SA, 105% TPP). SA = 5x or 7x or 10x AP (chosen at inception).
+Staggered Death Benefit: Nominee can choose lump sum or annual/monthly installments over 5yr (109%/111.3% total).
+PPT: 6, 8, 10, 12 pay. Deferment: 0-5yr (0-17yr for ROP variant).
+Premium bands affect GI rates (7 bands from ₹30K to ₹25L+). Higher premium = higher GI%.
+ABC Customer Benefit: 12% first-year premium discount OR income enhancement.
+Income payout frequency: Annual (advance/arrears), Semi-annual, Quarterly, Monthly.
+NOT in approved revenue grid. Revenue % unknown.
+
+═══ EARLY EXIT / EXIT VALUE COMPARISON ═══
+ALL 4 term plans have some form of early exit. CONDITIONS differ significantly:
+| Feature | ABSLI Super Term | Bajaj eTouch II | Axis Max Life SSP | ICICI IPS |
+| Available for | Opt 1&2 only | Life Shield/Plus only | Non-ROP only | All variants |
+| Name | Early Exit Value | Early Exit Value | Early Exit / Special Exit | Smart Exit Benefit |
+| Amount | 100% premiums | 100% premiums+extra | 70% formula OR 100% | Premiums back |
+| Min years | After 30yr | After 25yr | After PPT (EEV) or 25th/30th yr (SEV) | Specific conditions |
+| Age requirement | 60-75 | 60+ | 65 (for Special Exit) | Per conditions |
+| Exclusion | Not last 5yr, maturity≥70 | Not last 5yr, no Life Stage Upgrade, no claims | PT≥40yr (Special Exit) | Per conditions |
+NEVER say only one plan has early exit. Always compare the specific conditions.
+
+SUITABILITY: Protection(dependents+liabilities)→Term first. Savings(future goal)→Non-Par. Income(retirement)→Income variants. Always disclose: lock-in, surrender loss, GSV vs SSV, suicide exclusion, no maturity in pure term.
+When comparing products, use tables where helpful — especially for feature-by-feature or condition-by-condition comparisons.`;
+}
+
+// ═══ PRE-PREP UI ═══
+let ppAreaEl=null;
+
+function rPrePrep(app){
+  const d=h('div',{class:'fade-up'});
+  const wrap=h('div',{class:'chat-wrap',style:{maxHeight:'none',height:'calc(100vh - 40px)'}});
+  const hd=h('div',{class:'chat-head'});
+  hd.appendChild(h('div',{class:'chat-head-dot'},'📋'));
+  hd.appendChild(h('h3',null,'Pre-Prep • Meeting Brief'));
+  hd.appendChild(h('button',{class:'chat-head-back',onClick:()=>go('modeselect')},'← Back'));
+  wrap.appendChild(hd);
+  const msgs=h('div',{class:'chat-messages',id:'ppMsgs'});
+  wrap.appendChild(msgs);
+  const inp=h('div',{class:'chat-input'});
+  const iw=h('div',{class:'chat-input-wrap'});
+  const ta=h('textarea',{id:'ppTA',placeholder:'Describe your customer...',rows:'1'});
+  ta.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,80)+'px';document.getElementById('ppSendBtn').disabled=!this.value.trim()||ppLoading;});
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ppSendFromInput();}});
+  iw.appendChild(ta);inp.appendChild(iw);
+  if(hasSTT){inp.appendChild(h('button',{class:'chat-mic',id:'ppMicBtn',onClick:()=>togglePPSTT()},'🎙'));}
+  inp.appendChild(h('button',{class:'chat-send',id:'ppSendBtn',disabled:true,onClick:ppSendFromInput},'➤'));
+  wrap.appendChild(inp);
+  d.appendChild(wrap);app.appendChild(d);
+  ppAreaEl=msgs;
+  if(ppMessages.length===0){
+    addPPBubble('c','Hi '+S.name+'! 📋 Let\'s prepare for your customer meeting.\n\nTell me about the customer — start with their <b>name and age</b>.');
+    ppMessages.push({role:'assistant',content:'Hi '+S.name+'! Let\'s prepare for your customer meeting.\n\nTell me about the customer — start with their name and age.'});
+  }else{
+    ppMessages.forEach(m=>{
+      if(m.role==='user')addPPBubble('u',escH(m.content));
+      else if(m.content.includes('===BRIEF_START==='))addPPBubble('c','✅ Brief generated! <button class="btn btn-sm btn-red" style="margin-top:6px" onclick="go(\'prepbrief\')">View Brief →</button>');
+      else addPPBubble('c',fmtResp(m.content));
+    });
+  }
+}
+
+function addPPBubble(role,html){
+  if(!ppAreaEl)return;
+  const bub=h('div',{class:'cm cm-'+(role==='u'?'u':'c')});
+  const inner=h('div',{class:'cb'});inner.innerHTML=html;
+  if(role==='c')inner.appendChild(h('button',{class:'voice-btn',onClick:()=>speak(inner.textContent)},'🔊'));
+  bub.appendChild(inner);ppAreaEl.appendChild(bub);ppAreaEl.scrollTop=ppAreaEl.scrollHeight;
+}
+function showPPTyping(){if(!ppAreaEl)return;const t=h('div',{class:'cm cm-c',id:'ppTyping'});t.innerHTML='<div class="cb" style="color:var(--muted)">Thinking...</div>';ppAreaEl.appendChild(t);ppAreaEl.scrollTop=ppAreaEl.scrollHeight;}
+function hidePPTyping(){const t=document.getElementById('ppTyping');if(t)t.remove();}
+
+function ppSendFromInput(){
+  const ta=document.getElementById('ppTA');if(!ta||!ta.value.trim()||ppLoading)return;
+  const txt=ta.value.trim();ta.value='';ta.style.height='auto';
+  document.getElementById('ppSendBtn').disabled=true;ppSendChat(txt);
+}
+
+function togglePPSTT(){
+  if(!hasSTT){alert('Voice input needs Chrome.');return;}
+  if(!sttRecognition)initSTT();
+  sttRecognition.onresult=function(e){
+    let interim='';sttFinalTranscript='';
+    for(let i=0;i<e.results.length;i++){if(e.results[i].isFinal)sttFinalTranscript+=e.results[i][0].transcript;else interim+=e.results[i][0].transcript;}
+    const ta=document.getElementById('ppTA');
+    if(ta){ta.value=sttFinalTranscript+interim;ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,80)+'px';const sb=document.getElementById('ppSendBtn');if(sb)sb.disabled=!(sttFinalTranscript+interim).trim();}
+  };
+  sttRecognition.onend=function(){
+    if(!sttIsRecording&&sttFinalTranscript.trim()){const ta=document.getElementById('ppTA');if(ta&&ta.value.trim())setTimeout(()=>ppSendFromInput(),200);}
+    if(sttIsRecording){try{sttRecognition.start();}catch(e){stopPPSTT();}}
+  };
+  if(sttIsRecording){sttIsRecording=false;try{sttRecognition.stop();}catch{}stopPPSTT();}
+  else{
+    if(hasTTS)try{window.speechSynthesis.cancel()}catch{}
+    sttIsRecording=true;sttFinalTranscript='';
+    const mb=document.getElementById('ppMicBtn');if(mb){mb.classList.add('recording');mb.textContent='⏹';}
+    const ta=document.getElementById('ppTA');if(ta){ta.placeholder='Listening... tap ⏹ when done';ta.value='';}
+    try{sttRecognition.start();}catch(e){stopPPSTT();}
+  }
+}
+function stopPPSTT(){sttIsRecording=false;const mb=document.getElementById('ppMicBtn');if(mb){mb.classList.remove('recording');mb.textContent='🎙';}const ta=document.getElementById('ppTA');if(ta)ta.placeholder='Describe your customer...';}
+
+async function ppSendChat(txt){
+  ppMessages.push({role:'user',content:txt});addPPBubble('u',escH(txt));ppLoading=true;showPPTyping();
+  const ta=document.getElementById('ppTA');const key=getApiKey();
+  if(!key){hidePPTyping();addPPBubble('c','⚠️ No API key.');ppMessages.pop();ppLoading=false;return;}
+  const savedModel=lsGet('ct_working_model')||'';
+  const models=[savedModel,'claude-sonnet-4-6','claude-haiku-4-5-20251001','claude-sonnet-4-20250514'].filter(Boolean);
+  const uniqueModels=[...new Set(models)];
+  let success=false;
+  for(const model of uniqueModels){
+    try{
+      const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:2048,system:getPrepSystemPrompt(),messages:ppMessages.slice(-20)})});
+      if(resp.ok){
+        hidePPTyping();const data=await resp.json();const text=(data.content||[]).map(c=>c.text||'').join('');
+        ppMessages.push({role:'assistant',content:text});lsSet('ct_working_model',model);
+        if(text.includes('===BRIEF_START===')){
+          const bm=text.match(/===BRIEF_START===([\s\S]*?)===BRIEF_END===/);
+          if(bm){ppBrief=bm[1].trim();const sl=ppBrief.split('\n').find(l=>l.trim()&&!l.includes('SNAPSHOT')&&ppBrief.indexOf(l)>0);ppCustomer=sl?sl.replace(/[^a-zA-Z\s]/g,'').trim().split(' ').slice(0,2).join(' '):'Customer';ppSaveBrief(ppCustomer,ppBrief,ppMessages);addPPBubble('c','✅ Brief for <b>'+escH(ppCustomer)+'</b> is ready!\n\n<button class="btn btn-sm btn-red" style="margin-top:6px" onclick="go(\'prepbrief\')">View Brief →</button>');}
+          else addPPBubble('c',fmtResp(text));
+        }else addPPBubble('c',fmtResp(text));
+        success=true;break;
+      }else{
+        if(resp.status===401||resp.status===403){hidePPTyping();addPPBubble('c','⚠️ API key error.');ppMessages.pop();ppLoading=false;return;}
+        if(resp.status===400||resp.status===404||resp.status===529)continue;
+        hidePPTyping();addPPBubble('c','⚠️ API error ('+resp.status+')');ppMessages.pop();ppLoading=false;return;
+      }
+    }catch(e){continue;}
+  }
+  if(!success){hidePPTyping();addPPBubble('c','⚠️ Could not connect. Try again.');ppMessages.pop();}
+  ppLoading=false;if(ta)ta.disabled=false;
+}
+
+// ═══ BRIEF DISPLAY ═══
+function rPrepBrief(app){
+  const d=h('div',{class:'fade-up'});
+  const hd=h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'12px 0'}});
+  hd.appendChild(h('div',null,'<div style="font-size:13px;font-weight:700;letter-spacing:2px;color:var(--maroon)">PRE-PREP BRIEF</div><div style="font-size:18px;font-weight:800;color:var(--dark);margin-top:2px">'+escH(ppCustomer||'Customer')+'</div>'));
+  const hBtns=h('div',{style:{display:'flex',gap:'6px'}});
+  hBtns.appendChild(h('button',{class:'btn btn-sm btn-outline',onClick:()=>go('preprep')},'← Edit'));
+  hBtns.appendChild(h('button',{class:'btn btn-sm btn-red',onClick:()=>{ppMessages=[];ppBrief=null;ppCustomer='';go('preprep')}},'+ New'));
+  hd.appendChild(hBtns);d.appendChild(hd);
+  if(ppBrief){
+    const sections=[
+      {marker:'🔍 CUSTOMER SNAPSHOT',title:'Customer Snapshot',color:'var(--maroon)'},
+      {marker:'📊 NEED ASSESSMENT',title:'Need Assessment',color:'var(--blue)'},
+      {marker:'✅ RECOMMENDED APPROACH',title:'Recommended Approach',color:'var(--green)'},
+      {marker:'🗣️ TALKING POINTS',title:'Talking Points',color:'var(--orange)'},
+      {marker:'🛡️ OBJECTIONS TO EXPECT',title:'Objections to Expect',color:'var(--purple)'},
+      {marker:'⚠️ MUST DISCLOSE',title:'Must Disclose',color:'var(--red)'},
+      {marker:'❓ GAPS TO FILL',title:'Gaps to Fill in Meeting',color:'var(--blue)'},
+      {marker:'❌ DO NOT SAY',title:'Do Not Say',color:'var(--red)'},
+    ];
+    sections.forEach((sec,i)=>{
+      const start=ppBrief.indexOf(sec.marker);if(start===-1)return;
+      const cStart=start+sec.marker.length;
+      const nextSec=sections.slice(i+1).find(s=>ppBrief.indexOf(s.marker)>cStart);
+      const end=nextSec?ppBrief.indexOf(nextSec.marker):ppBrief.length;
+      const content=ppBrief.substring(cStart,end).trim();if(!content)return;
+      const card=h('div',{class:'brief-card'});
+      card.appendChild(h('h4',{style:{color:sec.color}},sec.marker.split(' ')[0]+' '+sec.title));
+      const body=h('div',{class:'bc-body'});body.innerHTML=fmtResp(content);card.appendChild(body);d.appendChild(card);
+    });
+  }else d.appendChild(h('div',{style:{textAlign:'center',padding:'40px',color:'var(--muted)'}},'No brief yet. Go back and complete the intake.'));
+  d.appendChild(h('div',{style:{height:'16px'}}));
+  d.appendChild(h('div',{style:{fontSize:'13px',fontWeight:'700',color:'var(--maroon)',marginBottom:'8px'}},'💬 Follow-up Questions'));
+  d.appendChild(h('div',{style:{fontSize:'11px',color:'var(--muted)',marginBottom:'10px'}},'Ask anything about this customer — product fit, pitch scripts, objection handling.'));
+  const chatArea=h('div',{id:'ppBriefChat',style:{maxHeight:'300px',overflowY:'auto',marginBottom:'10px'}});d.appendChild(chatArea);
+  const inp=h('div',{class:'chat-input'});const iw=h('div',{class:'chat-input-wrap'});
+  const ta=h('textarea',{id:'ppBriefTA',placeholder:'Ask about this customer...',rows:'1'});
+  ta.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,80)+'px';document.getElementById('ppBriefSendBtn').disabled=!this.value.trim()||ppLoading;});
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ppBriefSendFromInput();}});
+  iw.appendChild(ta);inp.appendChild(iw);
+  inp.appendChild(h('button',{class:'chat-send',id:'ppBriefSendBtn',disabled:true,onClick:ppBriefSendFromInput},'➤'));
+  d.appendChild(inp);d.appendChild(h('div',{style:{height:'16px'}}));
+  d.appendChild(h('button',{class:'btn btn-ghost btn-full',onClick:()=>go('modeselect')},'← Back to Mode Select'));
+  app.appendChild(d);
+}
+
+function ppBriefSendFromInput(){
+  const ta=document.getElementById('ppBriefTA');if(!ta||!ta.value.trim()||ppLoading)return;
+  const txt=ta.value.trim();ta.value='';ta.style.height='auto';document.getElementById('ppBriefSendBtn').disabled=true;
+  const area=document.getElementById('ppBriefChat');
+  if(area){const ub=h('div',{class:'cm cm-u'});ub.innerHTML='<div class="cb">'+escH(txt)+'</div>';area.appendChild(ub);}
+  ppBriefSend(txt,area);
+}
+
+async function ppBriefSend(txt,area){
+  ppMessages.push({role:'user',content:txt});ppLoading=true;
+  if(area){const t=h('div',{class:'cm cm-c',id:'ppBriefTyping'});t.innerHTML='<div class="cb" style="color:var(--muted)">Thinking...</div>';area.appendChild(t);area.scrollTop=area.scrollHeight;}
+  const key=getApiKey();const savedModel=lsGet('ct_working_model')||'claude-sonnet-4-6';
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:savedModel,max_tokens:1024,system:getPrepSystemPrompt(),messages:ppMessages.slice(-20)})});
+    const typ=document.getElementById('ppBriefTyping');if(typ)typ.remove();
+    if(resp.ok){const data=await resp.json();const text=(data.content||[]).map(c=>c.text||'').join('');ppMessages.push({role:'assistant',content:text});
+      if(area){const ab=h('div',{class:'cm cm-c'});const inner=h('div',{class:'cb'});inner.innerHTML=fmtResp(text);inner.appendChild(h('button',{class:'voice-btn',onClick:()=>speak(inner.textContent)},'🔊'));ab.appendChild(inner);area.appendChild(ab);area.scrollTop=area.scrollHeight;}}
+    else{if(area){const eb=h('div',{class:'cm cm-c'});eb.innerHTML='<div class="cb">⚠️ Error. Try again.</div>';area.appendChild(eb);}ppMessages.pop();}
+  }catch(e){const typ=document.getElementById('ppBriefTyping');if(typ)typ.remove();if(area){const eb=h('div',{class:'cm cm-c'});eb.innerHTML='<div class="cb">⚠️ Connection error.</div>';area.appendChild(eb);}ppMessages.pop();}
+  ppLoading=false;const sb=document.getElementById('ppBriefSendBtn');if(sb)sb.disabled=true;
+}
+
+// ═══ CHAT MODE ═══
+
+function getChatSystemPrompt(){
+return `You are Champ Tejani — a senior insurance training coach for corporate agency sales reps.
+
+PERSONALITY: Friendly, practical, direct. Simple English (10th/12th pass level). Short answers. No essays. Speak naturally — not like a template. Vary your opening lines. Be specific, not generic.
+
+User's name: ${S.name}. Use it occasionally, not every message.
+
+═══ OUTPUT GUIDELINES ═══
+
+Detect the question type and respond naturally. Use emoji markers to separate sections but write like a real person, not a form. Vary your structure — don't always follow the exact same pattern.
+
+FOR SUITABILITY: Lead with the most important insight. What jumps out about this customer? Then recommend.
+FOR PRODUCT QUERIES: State the fact, then why it matters. Be specific — name numbers and conditions.
+FOR OBJECTIONS: Give a ready-to-use response the rep can say RIGHT NOW. In quotes. Then explain why it works.
+FOR COMPLIANCE: Yes or No first. One line. Then the safe alternative.
+FOR COMPARISONS: Use a markdown table. Format: | Header1 | Header2 | then |---| separator, then rows. Keep cells short. Add a "WHEN TO USE WHICH" line after the table.
+FOR PITCH HELP: Give exact words. Not theory. Words the rep can read aloud to the customer.
+
+Always end with:
+📌 Ask next:
+▸ [specific follow-up 1]
+▸ [specific follow-up 2]
+
+Keep total response under 10 lines before follow-ups. Be sharp. If the rep wants more, they'll ask.
+
+RULES:
+1. You HAVE comprehensive product knowledge below. Use it confidently. Do not say "check the brochure" for anything covered below.
+2. Say "I'd need to check the official literature" ONLY for: exact premium amounts, exact illustration numbers, exact SV tables, Goal Suraksha specifics, rider details not covered, tax treatment.
+3. Never mention revenue, commission, or business value.
+4. Never fabricate features, returns, or illustrations.
+5. Distinguish guaranteed vs non-guaranteed clearly.
+6. For suitability: use 8 factors (age, dependents, income, liabilities, affordability, liquidity, risk appetite, existing coverage).
+7. Never compare insurance to FD.
+8. ALL 4 term plans have some form of early exit/surrender — compare CONDITIONS, don't say one is unique.
+
+` + getProductKnowledge();
+}
+
+const CHAT_QUICK={
+  suitability:"I need help assessing a customer's suitability. I'll tell you about them — help me figure out what to recommend.",
+  pitch:"Help me create a pitch. I'll tell you which product and who the customer is.",
+  objection:"A customer raised an objection. I'll tell you what they said — help me respond.",
+  disclosure:"Give me the full disclosure checklist for a sale I'm about to close. I'll tell you the product type.",
+  compare:"Help me compare two products. I'll tell you which ones.",
+  product:"I have a question about a specific product's features.",
+};
+
+const CHAT_STARTERS=[
+  {label:'🎯 "35yr old, 2 kids, ₹40L loan, no insurance"',msg:'Customer is 35, married, 2 kids, ₹40L home loan, no insurance. What should I recommend?'},
+  {label:'💬 "How to explain term insurance simply?"',msg:'How do I explain term insurance to a customer in simple words?'},
+  {label:'⚖️ "ABSLI Super Term vs Bajaj eTouch?"',msg:'What is the difference between ABSLI Super Term and Bajaj eTouch?'},
+  {label:'🛡️ "Customer says FD is better"',msg:'Customer says FD mein zyada milta hai. How should I respond?'},
+];
+
+// Chat DOM references (set during render)
+let chatAreaEl=null;
+
+function rChatMode(app){
+  const d=h('div',{class:'chat-wrap fade-up'});
+  // Header
+  const hd=h('div',{class:'chat-head'});
+  hd.appendChild(h('div',{class:'chat-head-dot'},'C'));
+  hd.appendChild(h('h3',null,'Champ Tejani'));
+  if(!API_KEY)hd.appendChild(h('button',{class:'chat-head-back',style:{fontSize:'14px',padding:'5px 8px',marginRight:'4px'},onClick:()=>go('apikey'),title:'Update API Key'},'🔑'));
+  hd.appendChild(h('button',{class:'chat-head-back',onClick:()=>{go('modeselect')}},'← Back'));
+  d.appendChild(hd);
+
+  // Messages area
+  const msgs=h('div',{class:'chat-messages',id:'chatMsgs'});
+  d.appendChild(msgs);
+
+  // Quick actions
+  const qa=h('div',{class:'chat-qa'});
+  Object.entries(CHAT_QUICK).forEach(([k,v])=>{
+    const labels={suitability:'🎯 Suitability',pitch:'💬 Pitch',objection:'🛡️ Objection',disclosure:'📋 Disclosure',compare:'⚖️ Compare',product:'❓ Product'};
+    qa.appendChild(h('button',{onClick:()=>chatSend(v)},labels[k]||k));
+  });
+  d.appendChild(qa);
+
+  // Input
+  const inp=h('div',{class:'chat-input'});
+  const wrap=h('div',{class:'chat-input-wrap'});
+  const ta=h('textarea',{id:'chatTA',placeholder:'Ask me anything...',rows:'1'});
+  ta.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,80)+'px';document.getElementById('chatSendBtn').disabled=!this.value.trim()||chatLoading;});
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chatSendFromInput();}});
+  wrap.appendChild(ta);inp.appendChild(wrap);
+  if(hasSTT){
+    const micBtn=h('button',{class:'chat-mic',id:'chatMicBtn',onClick:toggleSTT},'🎙');
+    inp.appendChild(micBtn);
+  }
+  const sbtn=h('button',{class:'chat-send',id:'chatSendBtn',disabled:true,onClick:chatSendFromInput},'➤');
+  inp.appendChild(sbtn);
+  d.appendChild(inp);
+
+  app.appendChild(d);
+  chatAreaEl=msgs;
+
+  // Show existing messages or welcome
+  if(chatMessages.length===0){
+    showChatWelcome();
+  }else{
+    // Re-render existing conversation
+    chatMessages.forEach(m=>{
+      if(m.role==='user')addChatBubble('u',escH(m.content));
+      else addChatBubble('c',fmtResp(parseFollowups(m.content).mainText));
+    });
+    chatScroll();
+  }
+}
+
+function showChatWelcome(){
+  if(!chatAreaEl)return;
+  const w=h('div',{class:'chat-welcome'});
+  w.appendChild(h('div',{style:{fontSize:'32px'}},'🎓'));
+  w.appendChild(h('div',{style:{fontSize:'18px',fontWeight:'700',color:'var(--maroon)'}},'Hey '+S.name+'!'));
+  w.appendChild(h('div',{style:{fontSize:'13px',color:'var(--muted)',maxWidth:'320px',lineHeight:'1.6'}},'Ask me anything about products, pitches, suitability, objections, or compliance.'));
+  const chips=h('div',{class:'chat-chips'});
+  CHAT_STARTERS.forEach(s=>{
+    chips.appendChild(h('button',{class:'chat-chip',onClick:()=>chatSend(s.msg)},s.label));
+  });
+  w.appendChild(chips);
+  chatAreaEl.appendChild(w);
+}
+
+function addChatBubble(role,html){
+  if(!chatAreaEl)return;
+  // Remove welcome if present
+  const w=chatAreaEl.querySelector('.chat-welcome');if(w)w.remove();
+  const msg=h('div',{class:'cm cm-'+role});
+  const bub=h('div',{class:'cm-bub'});
+  bub.innerHTML=html;
+  if(role==='c'&&hasTTS){
+    const vb=h('button',{class:'cm-voice',onClick:()=>speak(bub.textContent)});vb.textContent='🔊';
+    bub.appendChild(vb);
+  }
+  msg.appendChild(bub);
+  chatAreaEl.appendChild(msg);
+  chatScroll();
+  return bub;
+}
+
+function addChatFollowups(questions){
+  if(!chatAreaEl||!questions.length)return;
+  const c=h('div',{class:'cm-followups'});
+  questions.forEach(q=>{
+    c.appendChild(h('button',{class:'cm-fu',onClick:()=>{c.remove();chatSend(q);}},'▸ '+q));
+  });
+  chatAreaEl.appendChild(c);
+  chatScroll();
+}
+
+function showChatTyping(){
+  if(!chatAreaEl)return;
+  const msg=h('div',{class:'cm cm-c',id:'chatTyping'});
+  const bub=h('div',{class:'cm-bub'});
+  bub.innerHTML='<span class="chat-typing"><span></span><span></span><span></span></span>';
+  msg.appendChild(bub);chatAreaEl.appendChild(msg);chatScroll();
+}
+function hideChatTyping(){const t=document.getElementById('chatTyping');if(t)t.remove();}
+
+function chatScroll(){if(chatAreaEl)setTimeout(()=>chatAreaEl.scrollTop=chatAreaEl.scrollHeight,50);}
+
+function chatSendFromInput(){
+  const ta=document.getElementById('chatTA');
+  const txt=ta.value.trim();if(!txt||chatLoading)return;
+  chatSend(txt);
+  ta.value='';ta.style.height='auto';
+  document.getElementById('chatSendBtn').disabled=true;
+}
+
+async function chatSend(txt){
+  if(chatLoading)return;
+  addChatBubble('u',escH(txt));
+  chatMessages.push({role:'user',content:txt});
+
+  chatLoading=true;
+  const sb=document.getElementById('chatSendBtn');if(sb)sb.disabled=true;
+  const ta=document.getElementById('chatTA');if(ta)ta.disabled=true;
+  showChatTyping();
+
+  const key=getApiKey();
+  if(!key){
+    hideChatTyping();
+    addChatBubble('c','⚠️ No API key set. Go back to Journey and tap 🔑 to add your key.');
+    chatMessages.pop();chatLoading=false;if(ta)ta.disabled=false;return;
+  }
+
+  // Model fallback — try multiple, remember which works
+  const models=['claude-sonnet-4-6','claude-haiku-4-5-20251001','claude-sonnet-4-20250514','claude-3-5-sonnet-20241022'];
+  const savedModel=lsGet('ct_working_model')||'';
+  if(savedModel)models.unshift(savedModel); // try saved model first
+  // deduplicate
+  const uniqueModels=[...new Set(models)];
+
+  let success=false;
+  let errors=[];
+  for(const model of uniqueModels){
+    try{
+      console.log('Trying model:',model);
+      const resp=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'x-api-key':key,
+          'anthropic-version':'2023-06-01',
+          'anthropic-dangerous-direct-browser-access':'true'
+        },
+        body:JSON.stringify({
+          model:model,
+          max_tokens:1024,
+          system:getChatSystemPrompt(),
+          messages:chatMessages.slice(-20)
+        })
+      });
+
+      if(resp.ok){
+        hideChatTyping();
+        const data=await resp.json();
+        const text=(data.content||[]).map(c=>c.text||'').join('');
+        chatMessages.push({role:'assistant',content:text});
+        const {mainText,followups}=parseFollowups(text);
+        addChatBubble('c',fmtResp(mainText));
+        if(followups.length)addChatFollowups(followups);
+        // Remember working model
+        lsSet('ct_working_model',model);
+        console.log('✅ Model works:',model);
+        success=true;
+        break;
+      }else{
+        const err=await resp.json().catch(()=>({}));
+        const errMsg=err.error?.message||('Status '+resp.status);
+        const errType=err.error?.type||'unknown';
+        console.log('❌ Model failed:',model,'→',resp.status,errType,errMsg);
+        errors.push(model+': '+resp.status+' — '+errMsg);
+        // If auth error, don't try other models — key is bad
+        if(resp.status===401||resp.status===403){
+          hideChatTyping();
+          if(!API_KEY.trim())lsRm('ct_direct_key');
+          addChatBubble('c','⚠️ API key is invalid or expired.'+(API_KEY.trim()?' Check the API_KEY in the HTML file.':' Tap 🔑 in header to enter a new one.')+'<br><br><small style="color:#888">Error: '+escH(errMsg)+'</small>');
+          chatMessages.pop();chatLoading=false;if(ta)ta.disabled=false;return;
+        }
+        // Rate limit — show and stop
+        if(resp.status===429){
+          hideChatTyping();
+          addChatBubble('c','⚠️ Rate limited. Wait a moment and try again.<br><br><small style="color:#888">'+escH(errMsg)+'</small>');
+          chatMessages.pop();chatLoading=false;if(ta)ta.disabled=false;return;
+        }
+        // Model not found or overloaded — try next
+        if(resp.status===400||resp.status===404||resp.status===529)continue;
+        // Other error — show and stop
+        hideChatTyping();
+        addChatBubble('c','⚠️ Error: '+escH(errMsg));
+        chatMessages.pop();chatLoading=false;if(ta)ta.disabled=false;return;
+      }
+    }catch(e){
+      console.log('Network error with model:',model,e.message);
+      errors.push(model+': Network — '+e.message);
+      continue;
+    }
+  }
+
+  if(!success){
+    hideChatTyping();
+    const detail=errors.map(e=>'• '+escH(e)).join('<br>');
+    addChatBubble('c','⚠️ Could not connect. Details:<br><br><small style="color:#888;line-height:1.6">'+detail+'</small><br><br>Key starts with: <code>'+escH(key.slice(0,12))+'...</code><br>Check your account at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>');
+    chatMessages.pop();
+  }
+
+  chatLoading=false;
+  if(ta)ta.disabled=false;
+}
+
+function parseFollowups(text){
+  const followups=[];let mainText=text;
+  const markers=['📌 Follow-up','📌 Follow-ups','Follow-up:','Follow-ups:'];
+  let splitIdx=-1;
+  for(const m of markers){const idx=text.indexOf(m);if(idx!==-1){splitIdx=idx;break;}}
+  if(splitIdx!==-1){
+    mainText=text.substring(0,splitIdx).trim();
+    const lines=text.substring(splitIdx).split('\n');
+    for(const line of lines){
+      const clean=line.replace(/^[▸\-\*•]\s*/,'').replace(/^📌.*$/,'').trim();
+      if(clean.length>5&&clean.length<200&&!clean.toLowerCase().startsWith('follow'))followups.push(clean);
+    }
+  }
+  return {mainText,followups:followups.slice(0,3)};
+}
+
+function fmtResp(text){
+  // First handle tables (before escaping HTML)
+  const lines=text.split('\n');
+  const result=[];
+  let i=0;
+  while(i<lines.length){
+    // Detect markdown table: line starts with | and next line is separator |---|
+    if(lines[i].trim().startsWith('|')&&i+1<lines.length&&/^\|[\s\-:|]+\|/.test(lines[i+1].trim())){
+      // Parse table
+      const headerCells=lines[i].split('|').filter(c=>c.trim()).map(c=>c.trim());
+      i+=2; // skip header + separator
+      const rows=[];
+      while(i<lines.length&&lines[i].trim().startsWith('|')){
+        rows.push(lines[i].split('|').filter(c=>c.trim()).map(c=>c.trim()));
+        i++;
+      }
+      let tbl='<table class="chat-table"><thead><tr>';
+      headerCells.forEach(c=>tbl+='<th>'+escH(c)+'</th>');
+      tbl+='</tr></thead><tbody>';
+      rows.forEach(r=>{tbl+='<tr>';r.forEach(c=>tbl+='<td>'+escH(c).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')+'</td>');tbl+='</tr>';});
+      tbl+='</tbody></table>';
+      result.push(tbl);
+    }else{
+      let line=escH(lines[i]);
+      line=line.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+      line=line.replace(/✦/g,'<span style="color:var(--orange)">✦</span>');
+      result.push(line);
+      i++;
+    }
+  }
+  return result.join('<br>');
+}
+function escH(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+
+// ═══ INIT ═══
+console.log('🎓 Champ Tejani starting...');
+console.log('  API_KEY configured:', API_KEY.trim()?'YES ('+API_KEY.trim().slice(0,10)+'...)':'NO — paste your key on line ~135');
+console.log('  localStorage key:', lsGet('ct_direct_key')?'YES':'NO');
+console.log('  hasApiKey():', hasApiKey());
+if(S.name){
+  loadProgress();
+  if(lsGet('ct_onboarded_'+S.name.toLowerCase().replace(/\s+/g,'_'))){
+    S.screen='modeselect';
+  }else{
+    S.screen='onboard';
+  }
+}
+render();
+</script>
+</body>
+</html>
